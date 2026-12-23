@@ -68,7 +68,7 @@ const ACL={glow:'Destaque',ed:'Destaque',po:'Faixa e barra',se:'Destaque',bc:'Pa
 const hx=n=>'#'+[16,8,0].map(s=>((n>>s)&255).toString(16).padStart(2,'0')).join('');
 const mixc=(a,b,p)=>{const A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16),f=s=>Math.round(((A>>s)&255)*p+((B>>s)&255)*(1-p));return hx((f(16)<<16)|(f(8)<<8)|f(0))};
 function dflt(k,T){return{a3:mixc(T.ac,'#FFE6A8',.22),a2:mixc(T.ac,'#FFAA4A',.55),gl:T.ac,mu:T.st=='cc'?'#A1A1A1':mixc(T.fg,T.bg,.6),dt:'#3A3A3A',on:lum(T.ac)>.22?'#0B0B0D':'#FFFFFF',ln:T.st=='cc'?'#2A2A2A':T.fg,sh:T.bg,lb:'#000000',x2:mixc(T.ac,'#FF5FA2',.35),x3:mixc(T.ac,'#2DD4FF',.35),gc:T.fg,gb:T.bg,r1:'#19B7E6',r2:'#2F6FE0',wl:'#F3E4C4',rf:'#C8452F',hl:'#5B4FB5'}[k]}
-function cols(T){const st=T.st||'glow',all=[...(st=='fg'?[['bg','Céu'],['fg','Texto'],['ac',ACL.fg]]:[['bg','Fundo'],['fg','Texto'],['ac',ACL[st]||'Destaque']]),...(COL[st]||[])];return all.map(a=>`<div><label style="margin:0 0 4px">${a[1]}</label><input type="color" value="${T[a[0]]||dflt(a[0],T)}" oninput="th('${a[0]}',this.value)"></div>`).join('')}
+function cols(T){const st=T.st||'glow',all=[...(st=='fg'?[['bg','Sombra do texto'],['fg','Texto'],['ac',ACL.fg]]:[['bg','Fundo'],['fg','Texto'],['ac',ACL[st]||'Destaque']]),...(COL[st]||[])];return all.map(a=>`<div><label style="margin:0 0 4px">${a[1]}</label><input type="color" value="${T[a[0]]||dflt(a[0],T)}" oninput="th('${a[0]}',this.value)"></div>`).join('')}
 
 function fixVS(){if(!P)return;const vs=P.slides.filter(s=>s.t=='verse');if(!vs.length){delete P.theme.vs;delete P.theme.vs0;P.theme.vo=0;return}
 const T={...P.theme};delete T.vs;const host=document.createElement('div');host.style.cssText='position:fixed;left:-99999px;top:0;width:1920px;height:1080px';document.body.appendChild(host);
