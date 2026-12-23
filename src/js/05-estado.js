@@ -17,7 +17,7 @@ function delP(id,b){if(!b.dataset.a){b.dataset.a=1;b.textContent='Confirmar?';se
 function toast(m){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.hidden=false;clearTimeout(t.k);t.k=setTimeout(()=>t.hidden=true,3500)}
 
 /* nova apresentação */
-let IT=null,estilo='r',dividirLongos=true;
+let IT=null,estilo='r',dividirLongos=false;
 const modo=()=>document.querySelector('[name=md]:checked').value;
 function gradeEstilos(el,atual,slide,tema,ao,surpresa){el.innerHTML='';if(surpresa){const b=document.createElement('button');b.className='ec'+(atual=='r'?' on':'');b.innerHTML='<div class="bx sur">🎲</div><span>Sortear</span>';b.onclick=()=>ao('r');el.appendChild(b)}
   STY.forEach(([k,n])=>{const b=document.createElement('button');b.className='ec tb'+(k==atual?' on':'');b.innerHTML=`<div class="bx"></div><em>${n}</em>`;b.onclick=()=>ao(k);el.appendChild(b);mount(b.firstChild,slide,tema(k))})}
@@ -35,7 +35,7 @@ function revisa(){if(!IT)return;const p=modo()=='p',vis=IT.map((x,k)=>[x,k]).fil
   ${vis.map(([x,k])=>`<label class="ri${x.off?' of':''}"><input type="checkbox" ${x.off?'':'checked'} ${x.warn=='inv'?'disabled':''} onchange="IT[${k}].off=this.checked?0:1;revisa()"><span><b>${x.t=='verse'?esc(x.ref):x.kind=='topico'?'Tópico':'Frase'}</b> ${esc(x.text.length>120?x.text.slice(0,120)+'…':x.text)}${x.t=='verse'&&notaDe(x)?`<small>${notaDe(x)}</small>`:''}</span></label>`).join('')||'<p class="mu">Não achei nenhum versículo neste texto.</p>'}
   <form class="row" onsubmit="event.preventDefault();maisRef(this.r.value)"><input name="r" placeholder="Faltou algum? Ex.: Jo 3:16-18" style="flex:1;min-width:200px"><button>Adicionar versículo</button></form>
   <label>Quando o estudo só tiver a referência, usar</label><select onchange="trocaTrad(this.value);gen()">${TRADS.map(([k,n,d])=>`<option value="${k}"${k==trad?' selected':''}>${n} (${d})</option>`).join('')}</select>
-  <label class="ck"><input type="checkbox" ${dividirLongos?'checked':''} onchange="dividirLongos=this.checked;revisa()"> Dividir passagens longas em mais de um slide</label>
+  <label class="ck"><input type="checkbox" ${dividirLongos?'checked':''} onchange="dividirLongos=this.checked;revisa()"> Dividir passagens longas em vários slides (desmarcado: cada passagem fica em um só)</label>
   <div class="row"><button class="pri" onclick="fin()" ${n?'':'disabled'}>Criar slides</button></div></div>`}
 function versoDe(txt){const r=refs(txt.trim().replace(/^[a-zà-ú]/,c=>c.toUpperCase()))[0];if(!r||r.inv)return null;const acf=arruma(r.vs.map(([c,v])=>vtext(r.b,c,v)).join(' '));const m=meuTexto(r.b,r.vs);return{t:'verse',ref:rotulo(r.b,r.vs),text:m?m.t:acf,acf,warn:m?'':'acf',b:r.b,vs:r.vs}}
 function maisRef(t){const v=versoDe(t);if(!v){toast('Não encontrei essa referência. Tente algo como "João 3:16".');return}IT.push({...v,off:0,nota:'man',p:1e12});revisa()}
@@ -45,7 +45,7 @@ function aprende(){IT.forEach(x=>{if(x.t!='verse'||x.off||x.warn||x.nota=='meu'|
 function fin(){aprende();const ti=$('tt').value.trim()||'Nova palavra',st=estilo=='r'?rnd():estilo;
   P={id:'p'+Date.now(),title:ti,tr:'fade',theme:temaNovo(st),slides:[{t:'cover',title:ti,sub:'Bem-vindos'},...escolhidos().map(limpaSlide),{t:'end',main:'Obrigado pela sua presença!',sub:''}]};sel=0;abre()}
 function abre(){show('ed');zeraHist();fixVS();H.a=foto();save();R()}
-function openP(id){P=store()[id];sel=0;P.slides.forEach(s=>{if(s.t=='end'){if(s.main=='Obrigado pela presença!')s.main='Obrigado pela sua presença!';if(s.sub=='Que Deus abençoe sua vida.')s.sub=''}});abre()}
+function openP(id){P=store()[id];sel=0;if(P.theme.st=='fg'&&P.theme.bg=='#0A2A66'){const{sh,ft,...t}=P.theme;P.theme={...t,...PAL.fg}}P.slides.forEach(s=>{if(s.t=='end'){if(s.main=='Obrigado pela presença!')s.main='Obrigado pela sua presença!';if(s.sub=='Que Deus abençoe sua vida.')s.sub=''}});abre()}
 function imp(i){const f=i.files[0];i.value='';if(!f)return;f.text().then(t=>{const p=JSON.parse(t);if(!Array.isArray(p.slides)||!p.slides.length||!p.theme)throw 0;P=p;P.id='p'+Date.now();sel=0;abre()}).catch(()=>toast('Este arquivo não é um projeto do Slides Creator.'))}
 
 /* aplicativo instalável */

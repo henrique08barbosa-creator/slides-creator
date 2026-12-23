@@ -110,6 +110,12 @@ function dividir(s){if(s.t!='verse'||(s.text||'').length<=MAXC*1.15)return[s];co
 function dividirEmDois(s){const t=s.text||'',ps=s.t=='verse'&&versosDe(s),v=ps&&ps.length>1;let p=v?ps:frasesDe(t);if(p.length<2)p=t.match(/[^,]+,\s*|[^,]+$/g)||[];if(p.length<2)p=t.match(/\S+\s*/g)||[];if(p.length<2)return[s];
   const tot=p.join('').length;let n=0,k=1,m=1e9;p.slice(0,-1).forEach((x,i)=>{n+=x.length;const d=Math.abs(n-tot/2);if(d<m){m=d;k=i+1}});const I=p.map((_,i)=>i);
   if(v)return[parteDe(s,ps,I.slice(0,k)),parteDe(s,ps,I.slice(k))];return[p.slice(0,k),p.slice(k)].map(x=>({...s,text:x.join('').trim(),alt:'',acf:'',partes:null}))}
+// Dois slides vizinhos são pedaços da mesma passagem?
+function emendam(a,b){if(!a||!b||a.t!=b.t)return false;if(a.t=='phrase')return!!a.gr&&a.gr==b.gr;if(a.t!='verse'||a.b==null||a.b!=b.b||!a.vs||!b.vs)return false;
+  if(a.ref==b.ref)return a.text!=b.text;const[c,v]=a.vs[a.vs.length-1],[d,w]=b.vs[0];return c==d&&w==v+1||d==c+1&&w==1&&!vtext(a.b,c,v+1)}
+function juntar(L){if(L[0].t=='phrase'){const{gr,...s}=L[0];return{...s,text:L.map(x=>x.text).join(' ')}}
+  const vs=[],k=new Set();L.forEach(s=>s.vs.forEach(v=>{if(!k.has(v.join())){k.add(v.join());vs.push(v)}}));const ps=L.map(versosDe),um=L.every(s=>s.ref==L[0].ref);
+  const{fs,...s}=L[0];return{...s,vs,ref:rotulo(s.b,vs),text:arruma(L.map(x=>x.text).join(' ')),acf:arruma(vs.map(([c,v])=>vtext(s.b,c,v)).join(' ')),alt:'',partes:!um&&ps.every(Boolean)?ps.flat():null,warn:L.some(x=>x.warn=='acf')?'acf':''}}
 
 // Limpa um versículo copiado da internet: tira link, referência, sigla da tradução e números.
 function limpaColado(t,b,vs){t=t.replace(/https?:\/\/\S+/g,' ').replace(/\r?\n/g,' ');[...refs(t)].reverse().forEach(r=>t=t.slice(0,r.s)+' '+t.slice(r.e));t=t.replace(/[(\[]?\b(?:NVI(?:-PT)?|NAA|NVT|NTLH|ARA|ARC|ACF|A21|KJA|BLT)\b[)\]]?/g,' ').replace(/\(\s*\)/g,' ');return vs?semNumeros(t.trim(),vs).t:limpaTexto(t)}

@@ -2,7 +2,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import zlib from 'node:zlib';
 const src=f=>new URL('../src/'+f,import.meta.url),ler=f=>fs.readFileSync(src(f),'utf8');
 const B=Object.fromEntries(['bpm','nbv','liv'].map(k=>[k,JSON.parse(zlib.gunzipSync(fs.readFileSync(src(`dados/${k}.json.gz`))))]));
-export const {parse,dividir,limpaColado,guarda,refs}=new Function('B',ler('js/03-biblia.js').replace(/const BIBP=.*\n/,'')+ler('js/04-leitura.js')+';usaBiblias(B);return{parse,dividir,limpaColado,guarda,refs}')(B);
+export const {parse,dividir,dividirEmDois,juntar,emendam,limpaColado,guarda,refs}=new Function('B',ler('js/03-biblia.js').replace(/const BIBP=.*\n/,'')+ler('js/04-leitura.js')+';usaBiblias(B);return{parse,dividir,dividirEmDois,juntar,emendam,limpaColado,guarda,refs}')(B);
 const ref=t=>parse('TITULO GERAL\n\n'+t).verses.map(v=>v.ref).join(' | ');
 const casos={
  'João 3.16':'João 3:16','Jo 3:16':'João 3:16','jo 3:16':'João 3:16','I Coríntios 13:4':'1 Coríntios 13:4','1ª Coríntios 13:4-7':'1 Coríntios 13:4-7','1Co 13.4':'1 Coríntios 13:4',
@@ -50,3 +50,6 @@ Confie em Deus de todo coração, porque ele sabe o que é melhor para você.`.s
 test('18 frases de pregação não entram marcadas como versículo',()=>{const e=COMUNS.filter(t=>um(t).some(v=>!v.off));assert.deepEqual(e,[]);const s=COMUNS.filter(t=>um(t).length);assert.ok(s.length<=1,'sugestões demais: '+s.join(' / '))});
 test('versículo copiado da internet é limpo',()=>{const v=refs('João 3:16-17')[0];assert.equal(limpaColado('“¹⁶ Porque Deus tanto amou o mundo. ¹⁷ Pois Deus enviou o seu Filho.”\nJoão 3:16-17 NVI\nhttps://bible.com/pt/bible/129/JHN.3.16-17.NVI',v.b,v.vs),'Porque Deus tanto amou o mundo. Pois Deus enviou o seu Filho.')});
 test('texto já usado volta quando só há a referência',()=>{guarda('Salmos 133:1','Como é bom e agradável quando os irmãos convivem em união!');const v=um('Salmos 133:1')[0];assert.equal(v.text,'Como é bom e agradável quando os irmãos convivem em união!');assert.equal(v.warn,'')});
+test('dividir e juntar são opostos',()=>{const v=um('Oséias 1:1-9')[0];assert.equal(v.ref,'Oseias 1:1-9');const d=dividir(v);assert.ok(d.length>=3);d.slice(1).forEach((x,i)=>assert.ok(emendam(d[i],x)));const j=juntar(d);assert.equal(j.ref,v.ref);assert.equal(j.text.replace(/[“”]/g,''),v.text.replace(/[“”]/g,''));
+ const[a,b]=dividirEmDois(um('João 11:35-36')[0]);assert.equal(juntar([a,b]).ref,'João 11:35-36');const f=dividirEmDois(um('João 3:16')[0]);assert.ok(emendam(...f));assert.equal(juntar(f).text,um('João 3:16')[0].text)});
+test('passagens diferentes não se juntam',()=>{const[a]=um('João 3:16'),[b]=um('João 3:18'),[c]=um('Romanos 3:17');assert.equal(emendam(a,b),false);assert.equal(emendam(a,c),false)});
