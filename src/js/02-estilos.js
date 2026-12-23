@@ -57,7 +57,7 @@ else b=`<h2>${e(s.main)}</h2>${s.sub?`<div class="tt">${e(s.sub)}</div>`:''}`;
 return`<div class="pill pa">${e(c.t)}</div><div class="pill pb">${c.num} / ${c.tot}</div><div class="bd">${b}</div>`}
 function st_fg(s,c){const{e,hi}=c;let b;
 if(s.t=='cover')b=`<h1 class="fh">${e(s.sub)}</h1><div class="ft2">${e(s.title)}</div>`;
-else if(s.t=='verse')b=`<div class="vt${(s.text||'').length>450?' lg':''}">${c.vtx}</div><div class="rf">${e(s.ref)}</div>`;
+else if(s.t=='verse')b=`<div class="vt">${c.vtx}</div><div class="rf">${e(s.ref)}</div>`;
 else if(s.t=='phrase')b=`<div class="vt ph">${hi(s.text)}</div>`;
 else b=`<h2 class="fh">${e(s.main)}</h2>${s.sub?`<div class="ft2">${e(s.sub)}</div>`:''}`;
 return`${CENA}<div class="fx">${b}</div><div class="cn">${c.num} / ${c.tot}</div>`}

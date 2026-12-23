@@ -92,19 +92,20 @@
 .s-ct .vt{font:700 calc(60px*var(--k))/1.32 var(--fb);max-height:560px;overflow:hidden;max-width:1550px}.s-ct .vt strong{color:var(--a3)}.s-ct .vt i{opacity:.5}
 .s-ct .vt.ph{font:800 calc(140px*var(--k))/1.02 var(--fd);letter-spacing:-.04em;max-height:700px}
 .s-ct h2{font:800 calc(210px*var(--k))/1 var(--fd);letter-spacing:-.045em;margin:0 0 0 -.04em}
-.s-fg{--fd:var(--ft,Montserrat),'Segoe UI',system-ui,sans-serif;--fb:Montserrat,'Segoe UI',system-ui,sans-serif;background:#1ba6ea;--so:color-mix(in srgb,var(--bg) 82%,#000)}
+.s-fg{--fd:var(--ft,Sansita),Georgia,serif;--fb:Sansita,Georgia,serif;background:#1ba6ea;--so:color-mix(in srgb,var(--bg) 14%,#1e1038)}
 .s-fg .scn{position:absolute;left:0;top:0;width:1920px;height:1080px;background:0 0/100% 100% no-repeat}
 .s-fg .cr{animation:fgl 5s ease-in-out infinite alternate}
 .s-fg .fcv{position:absolute;left:0;top:0;width:960px;height:800px;pointer-events:none}
 .s-fg .fgv{position:absolute;inset:0;background:radial-gradient(ellipse 640px 640px at 1400px 520px,color-mix(in srgb,var(--bg) 74%,transparent),color-mix(in srgb,var(--bg) 52%,transparent) 48%,color-mix(in srgb,var(--bg) 16%,transparent) 80%,transparent)}
-.s-fg .fx{position:absolute;z-index:4;left:880px;right:80px;top:50%;transform:translateY(-50%);text-align:center;color:var(--fg);text-shadow:.045em .06em 0 var(--so),0 2px 22px color-mix(in srgb,var(--so) 60%,transparent)}
-.s-fg .fh{text-transform:var(--tt,uppercase);font:800 calc(116px*var(--k))/1.08 var(--fd);letter-spacing:-.01em;margin:0;text-wrap:balance;overflow-wrap:break-word}.s-fg h2.fh{font-size:calc(92px*var(--k));line-height:1.12}
-.s-fg .ft2{font:700 calc(38px*var(--k))/1.35 var(--fb);margin-top:34px;opacity:.86;text-wrap:balance}
-.s-fg .fh::before,.s-fg .vt.ph::before{content:'';display:block;width:84px;height:5px;border-radius:5px;background:var(--ac);margin:0 auto 40px}.s-fg.al-l .fh::before,.s-fg.al-l .vt.ph::before{margin-left:0}.s-fg.al-r .fh::before,.s-fg.al-r .vt.ph::before{margin-right:0}
-.s-fg .vt{text-transform:var(--tt,uppercase);text-wrap:pretty;font:700 calc(56px*var(--k))/1.3 var(--fd);max-height:800px;overflow:hidden}.s-fg .vt.lg{text-transform:none}.s-fg .vt strong{font-weight:inherit;color:var(--ac)}.s-fg .vt i{opacity:.5}
-.s-fg .vt.ph{text-wrap:balance;font-size:calc(78px*var(--k));line-height:1.18;padding-bottom:.18em}
-.s-fg .rf{margin-top:38px;font:800 34px/1.2 var(--fb);letter-spacing:.02em;color:var(--ac)}
-.s-fg .cn{position:absolute;z-index:4;right:110px;bottom:60px;font:600 20px/1 var(--fb);letter-spacing:.1em;color:#fff;text-shadow:1px 2px 0 var(--so)}
+.s-fg .fx{position:absolute;z-index:4;left:880px;right:80px;top:50%;transform:translateY(-50%);text-align:center;color:var(--fg);font-synthesis:none}
+.s-fg .fh,.s-fg .ft2,.s-fg .vt,.s-fg .rf,.s-fg .cn{paint-order:stroke fill;-webkit-text-stroke:.15em var(--so);stroke-linejoin:round;text-shadow:0 .05em 0 var(--so);letter-spacing:.012em}
+.s-fg .fh{font:900 calc(158px*var(--k))/1.04 var(--fd);-webkit-text-stroke-width:.105em;margin:0;text-wrap:balance;overflow-wrap:break-word}.s-fg h2.fh{font-size:calc(124px*var(--k));line-height:1.08}
+.s-fg .ft2{font:700 calc(52px*var(--k))/1.25 var(--fb);margin-top:34px;color:var(--ac);text-wrap:balance}
+.s-fg .fh::after,.s-fg .vt.ph::after{content:'';display:block;width:300px;height:34px;margin:30px auto 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 34'%3E%3Cpath d='M5 20C55 3 115 3 160 9 205 15 250 13 295 5 265 27 205 33 152 26 105 20 55 22 5 20Z' fill='%23ff8a2e' stroke='%231e1038' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.s-fg.al-l .fh::after,.s-fg.al-l .vt.ph::after{margin-left:0}.s-fg.al-r .fh::after,.s-fg.al-r .vt.ph::after{margin-right:0}
+.s-fg .vt{font:700 calc(62px*var(--k))/1.26 var(--fd);text-wrap:pretty;max-height:810px;overflow:hidden;padding:4px 10px .12em}.s-fg .vt strong{font-weight:inherit;color:var(--ac)}.s-fg .vt i{opacity:.5}
+.s-fg .vt.ph{font-weight:900;font-size:calc(100px*var(--k));line-height:1.1;-webkit-text-stroke-width:.115em;text-wrap:balance}
+.s-fg .rf{margin-top:26px;font:900 50px/1.2 var(--fb);color:var(--ac)}
+.s-fg .cn{position:absolute;z-index:4;right:110px;bottom:56px;font:700 26px/1 var(--fb);color:var(--fg)}
 .s-fg.al-l .fx{text-align:left}.s-fg.al-r .fx{text-align:right}
 @keyframes fgl{0%{opacity:.25}100%{opacity:.95}}
 @media (prefers-reduced-motion:reduce){.s-fg *{animation:none!important}}
