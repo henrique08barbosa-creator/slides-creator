@@ -88,4 +88,4 @@ function fgfire(){if(window.__fgf)return;window.__fgf=1;
   const parado=matchMedia('(prefers-reduced-motion:reduce)').matches;let u=0;
   function loop(ts){requestAnimationFrame(loop);if(ts-u<30)return;u=ts;document.querySelectorAll('canvas.fcv').forEach(c=>{const mini=c.closest('.tb');if((mini||parado)&&c.dataset.s)return;const pg=c.closest('.pg');if(pg&&!pg.classList.contains('on')&&document.documentElement.classList.contains('js')){if(!c.dataset.s){pinta(c.getContext('2d'),1.2);c.dataset.s=1}return}if(!mini){const r=c.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)return}pinta(c.getContext('2d'),mini||parado?1.2:ts/1000);c.dataset.s=1})}
   requestAnimationFrame(loop)}
-const CENA='<i class="scn ca"></i><i class="scn cr"></i><canvas class="fcv" width="960" height="800"></canvas><i class="scn cc2"></i><i class="fgv"></i>';
+const CENA=x=>`<i class="scn ca"></i><i class="scn cr"></i>${x}<canvas class="fcv" width="960" height="800"></canvas><i class="scn cc2"></i>`;

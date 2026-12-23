@@ -55,12 +55,11 @@ else if(s.t=='verse')b=`<div class="rp">${e(s.ref)}</div><div class="vt">${c.vtx
 else if(s.t=='phrase')b=`<div class="vt ph">${hi(s.text)}</div>`;
 else b=`<h2>${e(s.main)}</h2>${s.sub?`<div class="tt">${e(s.sub)}</div>`:''}`;
 return`<div class="pill pa">${e(c.t)}</div><div class="pill pb">${c.num} / ${c.tot}</div><div class="bd">${b}</div>`}
-function st_fg(s,c){const{e,hi}=c;let b;
-if(s.t=='cover')b=`<h1 class="fh">${e(s.sub)}</h1><div class="ft2">${e(s.title)}</div>`;
-else if(s.t=='verse')b=`<div class="vt">${c.vtx}</div><div class="rf">${e(s.ref)}</div>`;
-else if(s.t=='phrase')b=`<div class="vt ph">${hi(s.text)}</div>`;
-else b=`<h2 class="fh">${e(s.main)}</h2>${s.sub?`<div class="ft2">${e(s.sub)}</div>`:''}`;
-return`${CENA}<div class="fx">${b}</div><div class="cn">${c.num} / ${c.tot}</div>`}
+function st_fg(s,c){const{e}=c,jn=x=>x.replace(/[^\s<>]+-[^\s<>]+/g,'<span class="nq">$&</span>'),cn=`<div class="cn">${c.num} / ${c.tot}</div>`;
+if(s.t=='cover')return CENA('')+'<i class="fgv"></i>'+naPlaca(`<h1 class="fh">${jn(e(s.sub))}</h1>`,`<div class="ft2">${jn(e(s.title))}</div>`)+cn;
+if(s.t=='end')return CENA('')+'<i class="fgv"></i>'+naPlaca(`<h2 class="fh">${jn(e(s.main))}</h2>`,`<div class="ft2">${jn(e(s.sub))}</div>`)+cn;
+const r=refDe(c.th),b=s.t=='verse'?`<div class="rf">${e(s.ref)}</div><div class="vt">${jn(c.vtx)}</div>${r[1]=='c'?'<i class="tr"></i><i class="tr"></i>':''}`:`<div class="vt ph">${jn(c.hi(s.text))}</div>`;
+return CENA('<i class="sb"></i>')+`<div class="fx r${r[0]}" data-r="${r}" data-g="${c.th.tp?.['verse.ref']?.lh||1}">${b}</div>`+cn}
 function st_cc(s,c){const{e,hi}=c,N=Math.max(1,+c.tot),gap=Math.min(22,Math.floor(560/N)),rl=Array.from({length:N},(_,i)=>`<i${i==c.u?' class="on"':''} style="margin-top:${i?gap:0}px"></i>`).join(''),
 ac=t=>{t=String(t||'');let i=t.lastIndexOf(' ');if(i<0)i=t.indexOf('-');return i<0?e(t):e(t.slice(0,i+1))+'<em>'+e(t.slice(i+1))+'</em>'};let b;
 if(s.t=='cover')b=`<h1>${ac(s.sub)}</h1><div class="sp">${e(s.title)}</div>`;
