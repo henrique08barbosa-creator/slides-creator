@@ -4,9 +4,11 @@ const SLCSS=`@@include(css/slides.css)@@
 const FGIMG=chamaCSS()+`@@include(css/fontes-chama.css)@@`;
 const FONTCSS=`@@include(css/fontes.css)@@`;
 document.head.insertAdjacentHTML('beforeend','<style>'+FONTCSS+SLCSS+FGIMG+'</style>');
+// fontes prontas antes de medir texto: sem isso o ajuste automático erra e corta versículos longos
+if(document.fonts){document.fonts.forEach(f=>f.load().catch(()=>{}));document.fonts.ready.then(()=>{if(P&&!editando())R()})}
 const STY=[['glow','Moderno'],['ed','Clássico'],['po','Pôster'],['se','Revista'],['bc','Blocos'],['ci','Cinema'],['au','Aurora'],['su','Suíço'],['pp','Papel'],['ct','Degradê'],['fg','Chama'],['cc','Preto e Coral']];
 const PAL={glow:{bg:'#050505',fg:'#FFFFFF',ac:'#F0502F'},ed:{bg:'#101114',fg:'#F4F2EC',ac:'#E3A93B'},po:{bg:'#0B0B0B',fg:'#F4F1E8',ac:'#D9FF3F'},se:{bg:'#14110F',fg:'#F3EBDD',ac:'#C9A36B'},bc:{bg:'#0D0D10',fg:'#FFFFFF',ac:'#FF5B2E'},ci:{bg:'#0A0B0E',fg:'#EDEDED',ac:'#8FB8FF'},au:{bg:'#0B0A1F',fg:'#FFFFFF',ac:'#7B61FF'},su:{bg:'#F2F0EA',fg:'#111111',ac:'#FF4A1C'},pp:{bg:'#F3ECDF',fg:'#1E2B26',ac:'#C8553D'},ct:{bg:'#34104A',fg:'#FFFFFF',ac:'#FF5C7A'},fg:{bg:'#1A2C8C',fg:'#FFFFFF',ac:'#FFE373'},cc:{bg:'#000000',fg:'#FFFFFF',ac:'#E63946'}};
 const rnd=c=>{const k=STY.map(x=>x[0]).filter(x=>x!=c);return k[Math.floor(Math.random()*k.length)]};
 function vars(t){const L=c=>{const n=parseInt(c.slice(1),16),f=x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)};return .2126*f(n>>16&255)+.7152*f(n>>8&255)+.0722*f(n&255)};
-const X={a2:'--a2',a3:'--a3',gl:'--gl',mu:'--mu',on:'--on',ln:'--ln',sh:'--sh',lb:'--lb',x2:'--x2',x3:'--x3',gc:'--gc',gb:'--gb',dt:'--dt',ft:'--ft',r1:'--r1',r2:'--r2',wl:'--wl',rf:'--rf',hl:'--hl'};let o='';for(const k in X)if(t[k])o+=`;${X[k]}:${t[k]}`;if(t.vs)o+=';--vs:'+t.vs+'px';
+const X={a2:'--a2',a3:'--a3',gl:'--gl',mu:'--mu',on:'--on',ln:'--ln',sh:'--sh',lb:'--lb',x2:'--x2',x3:'--x3',gc:'--gc',gb:'--gb',dt:'--dt',ft:'--ft',r1:'--r1',r2:'--r2',wl:'--wl',rf:'--rf',hl:'--hl'};let o='';for(const k in X)if(t[k])o+=`;${X[k]}:${t[k]}`;if(t.ft&&t.ft!='Montserrat')o+=';--tt:none';if(t.vs)o+=';--vs:'+t.vs+'px';
 return`--bg:${t.bg};--fg:${t.fg};--ac:${t.ac};--on:${L(t.ac)>.22?'#0B0B0D':'#FFFFFF'};--k:${t.k};--m:${t.mg}px${o}`}
