@@ -7,3 +7,4 @@ html,body{margin:0;background:var(--pb)}html{scroll-snap-type:y mandatory}.pg{mi
 #ui button{background:none;border:1px solid #8886;color:#888;border-radius:8px;padding:4px 9px;cursor:pointer}.js #bar{display:block;position:fixed;left:0;bottom:0;height:3px;transition:width .3s;z-index:9}.js.hd{cursor:none}
 @media(prefers-reduced-motion:reduce){.pg,#bar{transition:none}}
 .js .pg .an i{visibility:hidden;transition:visibility 0s .4s}.js .pg.on .an i{visibility:visible;transition:none}
+.js .corre .pg{--p:min(100vw,calc(100vh*16/9));opacity:1;transition:transform .8s cubic-bezier(.6,0,.2,1);transform:translateX(var(--p))}.js .corre .pg.pv{transform:translateX(calc(-1*var(--p)))}.js .corre .pg.on{transform:none}

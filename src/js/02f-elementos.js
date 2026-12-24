@@ -14,7 +14,11 @@ su:[['gr','Linhas da grade','cve'],['qu','Quadrado','ce'],['tr','Traço colorido
 pp:[['mo','Moldura','cve'],['tr','Traço colorido','cve'],['no','Nome da palavra','cve'],['ct','Contador','cve']],
 ct:[['no','Nome da palavra','cve'],['ct','Contador','cve']],
 fg:[['fo','Fogo','cve'],['ra','Raios no céu','cve'],['so','Sombra atrás do texto','cve'],['ct','Contador','cve']],
-cc:[['ca','Cartão','v','cve'],['ve','Cartão vermelho','','cve'],['bo','Bolinhas','cve'],['no','Nome da palavra','cve'],['ct','Contador','cve']]};
+cc:[['ca','Cartão','v','cve'],['ve','Cartão vermelho','','cve'],['bo','Bolinhas','cve'],['no','Nome da palavra','cve'],['ct','Contador','cve']],
+mt:[['mo','Montanhas','cve'],['cr','Cruz na montanha','cve'],['ar','Pinheiros','cve'],['so','Sol','cve'],['no','Nome da palavra','','cve'],['ct','Contador','','cve']],
+fo:[['fo','Formas coloridas','cve'],['cr','Cruz entre as formas','cve'],['no','Nome da palavra','','cve'],['ct','Contador','','cve']],
+re:[['fa','Faixas','cve'],['no','Nome da palavra','','cve'],['ct','Contador','','cve']],
+rv:[['li','Linhas do mapa','cve'],['ca','Caminho até a cruz','c'],['no','Nome da palavra','','cve'],['ct','Contador','','cve']]};
 const letraDe=s=>s.t=='cover'?'c':s.t=='end'?'e':'v',elDe=(st,k)=>(ELEM[st]||[]).find(e=>e[0]==k);
 // em que partes o elemento está ligado
 function ondeEl(T,k){const st=T.st||'glow';if(st=='au'&&k=='ca')return{'1':'cv','-':''}[T.ca]??T.ca??'v';if(st=='au'&&k=='an')return{t:'cve'}[T.an]??T.an??'';return T.el?.[st]?.[k]??elDe(st,k)?.[2]??''}

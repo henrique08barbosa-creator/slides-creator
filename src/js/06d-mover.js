@@ -1,7 +1,7 @@
 /* ---- mover os textos direto no slide ----
    P.theme.mv[estilo][tipo] = {_:[x,y], sub:[x,y]} vale para todos os slides do tipo; slide.mv[estilo] vale só naquele.
    "_" é o conjunto (tudo o que precisa ficar alinhado); as outras chaves são o texto solto em relação ao conjunto. */
-const BORDAS={ci:[60,104,1860,976],pp:[70,70,1850,1010],se:[80,80,1840,1000],ed:[60,104,1860,976]},bordaDe=sl=>sl.matches('.s-au')?sl.querySelector('.gl')?naTela(sl)(sl.querySelector('.gl').getBoundingClientRect()).map((n,i)=>i<2?n+25:n-25):[80,70,1840,1010]:BORDAS[sl.className.match(/s-(\w+)/)[1]]||[40,24,1880,1056];
+const BORDAS={ci:[60,104,1860,976],pp:[70,70,1850,1010],se:[80,80,1840,1000],ed:[60,104,1860,976]},bordaDe=sl=>sl.querySelector('.bd[data-rg]')?sl.querySelector('.bd[data-rg]').dataset.rg.split(',').map(Number):sl.matches('.s-au')?sl.querySelector('.gl')?naTela(sl)(sl.querySelector('.gl').getBoundingClientRect()).map((n,i)=>i<2?n+25:n-25):[80,70,1840,1010]:BORDAS[sl.className.match(/s-(\w+)/)[1]]||[40,24,1880,1056];
 // até onde o texto pode ir: não cobre o cabeçalho, o painel de cor nem a casa
 const TOPO={glow:112,po:112,su:126,ct:122,cc:126,pp:112,bc:60,fg:40};
 function limites(sl){const st=sl.className.match(/s-(\w+)/)[1],B=[...bordaDe(sl)],pn=sl.querySelector('.pn'),hb=sl.querySelector('.hb');B[1]=hb?325:TOPO[st]||B[1];if(pn)B[0]=naTela(sl)(pn.getBoundingClientRect())[2]+30;if(st=='bc'&&!pn)B[2]=tipoDe(sl)=='end'?1300:1450;if(st=='fg')B[0]=sl.querySelector('.plc')?600:700;return B}
