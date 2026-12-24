@@ -43,7 +43,7 @@ const limpaSlide=({p,off,nota,kind,sec,...s})=>s;
 // guarda o texto do estudo (NVI, NAA…) para as próximas palavras
 function aprende(){IT.forEach(x=>{if(x.t!='verse'||x.off||x.warn||x.nota=='meu'||x.text==x.acf||palavras(x.text).length<palavras(x.acf).length*.7)return;if(x.partes)x.vs.forEach((v,k)=>guarda(rotulo(x.b,[v]),x.partes[k]));else guarda(x.ref,x.text)})}
 function fin(){aprende();const ti=$('tt').value.trim()||'Nova palavra',st=estilo=='r'?rnd():estilo;
-  P={id:'p'+Date.now(),title:ti,tr:'fade',theme:temaNovo(st),slides:[{t:'cover',title:ti,sub:'Bem-vindos'},...escolhidos().map(limpaSlide),{t:'end',main:'Obrigado pela sua presença!',sub:''}]};sel=0;abre()}
+  P={id:'p'+Date.now(),title:ti,tr:'fade',theme:{...temaNovo(st),...logosGuardados()},slides:[{t:'cover',title:ti,sub:'Bem-vindos'},...escolhidos().map(limpaSlide),{t:'end',main:'Obrigado pela sua presença!',sub:''}]};sel=0;abre()}
 function abre(){show('ed');fimPlaca();zeraHist();fixVS();H.a=foto();save();R()}
 function openP(id){P=store()[id];sel=0;chamaNovo(P.theme);P.slides.forEach(s=>{if(s.t=='end'){if(s.main=='Obrigado pela presença!')s.main='Obrigado pela sua presença!';if(s.sub=='Que Deus abençoe sua vida.')s.sub=''}});abre()}
 function imp(i){const f=i.files[0];i.value='';if(!f)return;f.text().then(t=>{const p=JSON.parse(t);if(!Array.isArray(p.slides)||!p.slides.length||!p.theme)throw 0;P=p;P.id='p'+Date.now();sel=0;chamaNovo(P.theme);abre()}).catch(()=>toast('Este arquivo não é um projeto do Slides Creator.'))}
