@@ -3,7 +3,7 @@
 const nomeTopo=()=>P.slides[0]?.t=='cover'&&!String(P.slides[0].title||'').trim()?'':P.title;
 function mount(b,s,T){const k=P?P.slides.indexOf(s):-1;b.innerHTML='<div class="in">'+(T?sh(s,T,0,6,s.t=='cover'?s.title:P?nomeTopo():''):sh(s,P.theme,k,P.slides.length,nomeTopo()))+'</div>';const i=b.firstChild;i.style.transform='scale('+b.clientWidth/1920+')';letras(i,s,T||P.theme);acerta(i);if(document.fonts&&document.fonts.status!='loaded')document.fonts.ready.then(()=>{if(i.isConnected)acerta(i)})}
 function R(){fixVS();lugaresLogos();$('ti').value=P.title;thumbs();pvm();props();barra()}
-function pvm(){mount($('pvw'),P.slides[sel]);ligaEdicao();ligaLogos();molduraTexto()}
+function pvm(){mount($('pvw'),P.slides[sel]);ligaEdicao();ligaMover();ligaLogos();molduraTexto()}
 
 /* edição direto no slide */
 const editando=()=>document.activeElement?.closest?.('#pvw [contenteditable=true]');
@@ -59,9 +59,9 @@ function rmSlide(){if(P.slides.length<2)return;P.slides.splice(sel,1);sel=Math.m
 function ed(k,v){const s=P.slides[sel];if(k=='title'&&s.title==P.title)$('ti').value=P.title=v;const topo=nomeTopo();clearTimeout(window.__vt);window.__vt=setTimeout(()=>{const o=P.theme.vs;fixVS();if(P.theme.vs!=o){save();thumbs();if(!editando())pvm()}},350);muda(s,k,v);nomeTopo()==topo?miniatura(s):thumbs();pvm()}
 const lum=c=>{const n=parseInt(c.slice(1),16),f=x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)};return .2126*f(n>>16&255)+.7152*f(n>>8&255)+.0722*f(n&255)};
 function th(k,v){P.theme[k]=k=='k'||k=='mg'?+v:v;if(k=='k'||k=='mg'||k=='ft')fixVS();if(k=='fk'){P.theme.fd=FN[v][0];P.theme.fb=FN[v][1]}if(k=='bg'&&P.theme.st!='fg'){P.theme.fg=lum(v)>.179?'#141416':'#F5F5F7';const fi=$('pp').querySelectorAll('input[type=color]')[1];if(fi)fi.value=P.theme.fg}save();thumbs();pvm()}
-function settheme(v){const{k,mg,dc,vm,rl,lg,tz}=P.theme,tp=semCor(P.theme.tp);P.theme={...PAL[v],st:v,k,mg,dc,vm,...(tz?{tz}:{}),...(tp?{tp}:{}),...(rl?{rl}:{}),...(lg?{lg}:{})};fimPlaca();save();R()}
+function settheme(v){const{k,mg,dc,vm,rl,lg,tz,mv,solto}=P.theme,tp=semCor(P.theme.tp);P.theme={...PAL[v],st:v,k,mg,dc,vm,...(mv?{mv}:{}),...(solto?{solto}:{}),...(tz?{tz}:{}),...(tp?{tp}:{}),...(rl?{rl}:{}),...(lg?{lg}:{})};fimPlaca();save();R()}
 const PALETAS=[['Brasa','#050505','#FFFFFF','#F0502F'],['Ouro','#101114','#F4F2EC','#E3A93B'],['Mar','#071A2B','#EAF6FF','#38BDF8'],['Oliveira','#12190F','#F1F4E8','#A3C76D'],['Vinho','#1E0A14','#FFF1F3','#E0567A'],['Noite','#0E0B24','#FFFFFF','#8B7BFF'],['Linho','#F3ECDF','#1E2B26','#C8553D'],['Neve','#FFFFFF','#15171C','#2563EB']];
-function paleta(i){const[,bg,fg,ac]=PALETAS[i],{st,k,mg,dc,vm,cd,rl,lg,tz}=P.theme,tp=semCor(P.theme.tp);P.theme=JSON.parse(JSON.stringify({st,k,mg,dc,vm,cd,tp,rl,lg,tz,bg,fg,ac}));save();R()}
+function paleta(i){const[,bg,fg,ac]=PALETAS[i],{st,k,mg,dc,vm,cd,rl,lg,tz,mv,solto}=P.theme,tp=semCor(P.theme.tp);P.theme=JSON.parse(JSON.stringify({st,k,mg,dc,vm,cd,tp,rl,lg,tz,mv,solto,bg,fg,ac}));save();R()}
 function ttl(v){const o=P.title;P.title=v;if(P.slides[0].t=='cover'&&P.slides[0].title==o)P.slides[0].title=v;save();thumbs();pvm()}
 function vbox(s){if(s.t!='verse')return'';const lk=s.b!=null&&s.vs?`<div class="row"><a class="btn" target="_blank" rel="noopener" href="${linkBiblia(s,129,'NVI')}">Abrir na NVI</a><a class="btn" target="_blank" rel="noopener" href="${linkBiblia(s,1840,'NAA')}">Abrir na NAA</a></div>`:'';if(!s.acf)return lk;const same=s.text==s.acf;return lk+`<div class="rv" style="margin:12px 0;padding:12px;font-size:13px"><b>Bíblia embutida</b><div class="mu" style="margin:6px 0">${esc(s.acf)}</div>${same?'<span class="mu">O slide usa este texto.</span>':'<button onclick="setTxt(P.slides[sel].acf)">Usar este texto</button>'}${s.alt&&s.alt!=s.text?`<div class="mu" style="margin:10px 0 6px">Trecho do estudo que não confere:</div><div>${esc(s.alt)}</div><button style="margin-top:6px" onclick="setTxt(P.slides[sel].alt)">Usar este trecho</button>`:''}</div>`}
 function setTxt(v){const s=P.slides[sel];s.text=v;s.warn='';fixVS();save();thumbs();pvm();props()}
@@ -74,18 +74,18 @@ function cols(T){const st=T.st||'glow',all=[...(st=='fg'?[['bg','Sombra do texto
 
 function fixVS(){if(!P)return;const vs=P.slides.filter(s=>s.t=='verse');if(!vs.length){delete P.theme.vs;delete P.theme.vs0;P.theme.vo=0;return}
 const T={...P.theme};delete T.vs;const host=document.createElement('div');host.style.cssText='position:fixed;left:-99999px;top:0;width:1920px;height:1080px';document.body.appendChild(host);
-const el=s=>{host.innerHTML=sh(s,T,0,P.slides.length,nomeTopo());letras(host,s,T);return host.querySelector('.vt')};let best=1e9;const curtos=vs.filter(s=>(s.text||'').length<=450);
+const el=s=>{host.innerHTML=sh(s,T,0,P.slides.length,nomeTopo());letras(host,s,T);if(!s.mv?.[T.st])estreita(host);return host.querySelector('.vt')};let best=1e9;const curtos=vs.filter(s=>(s.text||'').length<=450);
 (curtos.length?curtos:vs).forEach(s=>{const v=el(s);if(!v)return;v.style.fontSize='';let f=parseFloat(getComputedStyle(v).fontSize);v.style.fontSize=f+'px';while(v.scrollHeight>v.clientHeight+f*.3&&f>18){f-=2;v.style.fontSize=f+'px'}best=Math.min(best,f)});
 host.remove();if(best>1e8)return;P.theme.vs0=best;vcount(Math.round(best*(P.theme.vm||1)))}
 function vcount(sz){const vs=P.slides.filter(s=>s.t=='verse'&&!s.tz?.text&&(s.text||'').length<=450),T={...P.theme};delete T.vs;const host=document.createElement('div');host.style.cssText='position:fixed;left:-99999px;top:0;width:1920px;height:1080px';document.body.appendChild(host);let n=0;
-vs.forEach(s=>{host.innerHTML=sh(s,T,0,P.slides.length,nomeTopo());letras(host,s,T);const v=host.querySelector('.vt');if(!v)return;v.style.fontSize=sz+'px';if(v.scrollHeight>v.clientHeight+sz*.3)n++});host.remove();P.theme.vs=sz;P.theme.vo=n}
+vs.forEach(s=>{host.innerHTML=sh(s,T,0,P.slides.length,nomeTopo());letras(host,s,T);estreita(host);const v=host.querySelector('.vt');if(!v)return;v.style.fontSize=sz+'px';if(v.scrollHeight>v.clientHeight+sz*.3)n++});host.remove();P.theme.vs=sz;P.theme.vo=n}
 const vsWarn=()=>P.theme.vo?`<p class="w" style="font-size:13px">${P.theme.vo} versículo(s) não cabem no tamanho escolhido; neles o texto fica um pouco menor.</p>`:'';
 
 let aba='s';
 const ABAS=[['s','Conteúdo'],['t','Texto'],['v','Visual'],['l','Logos']];
 function props(){const s=P.slides[sel],T=P.theme;$('pp').innerHTML=`<div class="abas" role="tablist">${ABAS.map(([k,n])=>`<button role="tab" aria-selected="${aba==k}" class="${aba==k?'on':''}" onclick="aba='${k}';props()">${n}</button>`).join('')}</div>`+(aba=='s'?propsSlide(s):aba=='t'?propsTexto(s):aba=='v'?propsVisual(T):caixaLogos())}
 // letra do texto escolhido, formato da referência e fonte geral
-function propsTexto(s){return'<div id="lt">'+caixaLetras()+'</div>'+(s.t=='verse'?vsWarn()+(P.theme.st=='fg'?caixaRef():''):'')+caixaGeral()}
+function propsTexto(s){return'<div id="lt">'+caixaLetras()+'</div>'+(s.t=='verse'?vsWarn()+(['fg','au'].includes(P.theme.st)?caixaRef():''):'')+caixaGeral()}
 function propsSlide(s){const f=(k,l,ta)=>`<label>${l}</label>${ta?`<textarea data-c="${k}" style="min-height:${k=='text'?170:70}px" oninput="ed('${k}',this.value)" ${k=='text'?'onpaste="cola(event)" onfocus="if(P.slides[sel].warn==\'acf\')this.select()"':''}>${esc(s[k])}</textarea>`:`<input data-c="${k}" value="${esc(s[k])}" oninput="ed('${k}',this.value)" ${k=='ref'?'onchange="buscaRef()" placeholder="Ex.: João 3:16"':''}>`}`;
   const F={cover:[['sub','Texto principal'],['title','Título da palavra',1]],verse:[['ref','Referência'],['text','Texto do versículo',1]],phrase:[['text','Frase',1]],end:[['main','Mensagem',1],['sub','Segunda linha']]}[s.t];
   return(s.warn=='acf'?'<p class="w">O estudo só tinha a referência, então usei a Bíblia embutida. Para usar a NVI ou a NAA, abra abaixo, copie e cole no campo de texto.</p>':s.warn=='idt'?'<p class="w">Reconheci este versículo só pelo texto. Confira a referência.</p>':'')+F.map(x=>f(...x)).join('')+vbox(s)}

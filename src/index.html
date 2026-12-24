@@ -22,7 +22,7 @@
 <button id="bu" onclick="desfaz()" title="Desfazer (⌘Z)" aria-label="Desfazer">↶</button><button id="br" onclick="refaz()" title="Refazer (⇧⌘Z)" aria-label="Refazer">↷</button>
 <button id="es" class="gr" onclick="abreEstilos()">Estilos</button>
 <button class="gr" onclick="dl(slug()+'-projeto.json',JSON.stringify(P),'application/json')" title="Salvar o projeto em um arquivo">Salvar</button><button class="gr" onclick="dl(slug()+'.html',exportHTML(),'text/html')" title="Baixar a apresentação em HTML">Exportar</button><button class="pri gr" onclick="play()">▶ Apresentar</button></div>
-<div id="bd"><aside id="th"></aside><section id="mid"><div id="pvw" class="bx"></div><div id="tb"></div><p class="mu dica">Clique num texto para editar e puxe um canto para mudar o tamanho.</p></section><aside id="pp"></aside></div></main>
+<div id="bd"><aside id="th"></aside><section id="mid"><div id="pvw" class="bx"></div><div id="tb"></div><p class="mu dica">Clique para editar, arraste para mover e puxe um canto para mudar o tamanho.</p></section><aside id="pp"></aside></div></main>
 <div id="mo" hidden onclick="if(event.target==this)this.hidden=true"><div class="mc"><div class="mh"><b>Escolha um estilo</b><button onclick="$('mo').hidden=true">Fechar</button></div><div id="eg2" class="eg"></div></div></div>
 <div id="pl" hidden><button id="x" onclick="stop()" hidden>✕ Fechar</button><iframe id="pf" title="Apresentação" allow="fullscreen; screen-wake-lock"></iframe></div>
 <script>const BIBZ={bpm:"@@base64(dados/bpm.json.gz)@@",nbv:"@@base64(dados/nbv.json.gz)@@",liv:"@@base64(dados/liv.json.gz)@@"}</script>
@@ -39,5 +39,6 @@
 @@include(js/06-editor.js)@@
 @@include(js/06b-letras.js)@@
 @@include(js/06c-tamanhos.js)@@
+@@include(js/06d-mover.js)@@
 @@include(js/07-exportacao.js)@@
 </script></body></html>

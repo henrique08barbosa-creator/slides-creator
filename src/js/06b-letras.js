@@ -6,11 +6,11 @@ function letras(raiz,s,T){const sl=raiz.querySelector('.sl');if(!sl||!T.tp)retur
   // quanto o texto passa do próprio espaço ou da borda do slide
   const passa=el=>{const S=sl.getBoundingClientRect(),p=el.parentElement,fora=r=>Math.max(0,S.left-r.left,r.right-S.right,S.top-r.top,r.bottom-S.bottom)/z,lado=x=>x.clientWidth?Math.max(0,x.scrollWidth-x.clientWidth):0;return lado(el)+(p==sl?0:lado(p)+fora(p.getBoundingClientRect()))+fora(el.getBoundingClientRect())};
   for(const k in PAPEL[s.t]){const o=T.tp[s.t+'.'+k],F=o&&LETRAS[o.f];if(!o)continue;sl.querySelectorAll(PAPEL[s.t][k][1]).forEach(el=>{const vt=el.matches('.vt'),antes=vt?0:passa(el),c=getComputedStyle(el);let f=parseFloat(c.fontSize),b=parseFloat(c.letterSpacing)/f||0;const lh=parseFloat(c.lineHeight)/f||1.2,linhas=x=>Math.round(el.offsetHeight/(f*x)),n=linhas(lh),f0=f;
-    if(F){const tit=k=='main'||s.t=='cover'&&k=='sub'||s.t=='phrase';b=tit?F.tit:k=='ref'&&c.textTransform=='uppercase'?.02:F.txt;el.style.fontFamily=F.f+',sans-serif';if(!(k=='ref'&&el.closest('.s-fg')))el.style.fontWeight=k=='ref'?700:tit?800:600;el.style.fontStyle='normal';if(F.st)el.style.fontStretch=F.st}
+    if(F){const tit=k=='main'||s.t=='cover'&&k=='sub'||s.t=='phrase';b=tit?F.tit:k=='ref'&&c.textTransform=='uppercase'?.02:F.txt;el.style.fontFamily=F.f+',sans-serif';if(!(k=='ref'&&el.closest('.fx')))el.style.fontWeight=k=='ref'?700:tit?800:600;el.style.fontStyle='normal';if(F.st)el.style.fontStretch=F.st}
     if(F||o.ls)el.style.letterSpacing=(b+(o.ls||0)).toFixed(4)+'em';if(o.lh)el.style.lineHeight=(lh*o.lh).toFixed(3);
     if(o.u)el.style.textTransform=o.u;if(o.c){el.style.color=o.c;if(el.matches('.cv')){el.style.background='none';el.style.webkitTextFillColor=o.c}if(k=='ref')el.closest('.fx')?.style.setProperty('--trc',o.c)}
     // título não ganha linha nova por causa do espaçamento: a letra diminui um pouco
-    if(!vt&&!el.closest('.s-fg'))while(f>22&&(passa(el)>antes+2||f>f0*.55&&linhas(lh*(o.lh||1))>n)){f-=2;el.style.fontSize=f+'px'}})}}
+    if(!vt&&!el.closest('.s-fg,.fx'))while(f>22&&(passa(el)>antes+2||f>f0*.55&&linhas(lh*(o.lh||1))>n)){f-=2;el.style.fontSize=f+'px'}})}}
 const fontesUsadas=()=>[...new Set([P.theme.st=='fg'?'ge':'',...Object.values(P.theme.tp||{}).map(o=>o.f)].filter(f=>LETRAS[f]))].map(f=>FONTX[f]).join('');
 
 /* painel */

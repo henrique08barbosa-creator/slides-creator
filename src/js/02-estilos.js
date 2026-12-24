@@ -7,8 +7,8 @@ pl:(k,x)=>`<div class="pl ${k}">${x}</div>`,
 hd:`<div class="hd"><b>${e(t||'')}</b><i></i><em>${num} / ${tot}</em></div>`,
 sp:(r=>{const k=r.lastIndexOf(' ');return k>0?[r.slice(0,k),r.slice(k+1)]:[r,'']})(String(s.ref||''))};
 const f={glow:st_glow,ed:st_ed,po:st_po,se:st_se,bc:st_bc,ci:st_ci,au:st_au,su:st_su,pp:st_pp,ct:st_ct,fg:st_fg,cc:st_cc}[st]||st_glow;
-let v=vars(th);const z=JSON.stringify(fatores(s,th));if(th.vs&&s.t=='verse'&&+s.tz?.text)v+=`;--vs:${Math.round((th.vs0||th.vs)*s.tz.text)}px`;
-return`<div class="sl s-${st} ${s.t}${s.al?' al-'+s.al:''}" ${z!='{}'?`data-z='${z}' `:''}style="${v}">${f(s,c)}${logosHTML(s,th)}</div>`}
+let v=vars(th);const z=JSON.stringify(fatores(s,th)),m=JSON.stringify(lugares(s,th));if(th.vs&&s.t=='verse'&&+s.tz?.text)v+=`;--vs:${Math.round((th.vs0||th.vs)*s.tz.text)}px`;
+return`<div class="sl s-${st} ${s.t}${s.al?' al-'+s.al:''}" ${z!='{}'?`data-z='${z}' `:''}${m!='{}'?`data-m='${m}' `:''}style="${v}">${f(s,c)}${logosHTML(s,th)}</div>`}
 function st_glow(s,c){const{e,hi,F,O,pl,lens,ar}=c,orb=k=>O?`<i class="orb ${k}"></i>`:'';let o='',b='',x='';
 if(s.t=='cover'){o=orb('oc')+(F?pl('p1',lens)+pl('p2',ar):'');b=`<h1 class="dp hg">${e(s.sub)}</h1><div class="dp tt">${e(s.title)}</div>`}
 else if(s.t=='verse'){const cv=c.sp[1],z=cv.length<=6?124:cv.length<=8?96:cv.length<=11?72:54;o=orb('ov')+(F?pl('p3',lens):'');x=`<div class="vl dp"><div class="bk">${e(c.sp[0])}</div><div class="cv" style="font-size:${z}px">${e(cv)}</div></div><div class="vd"></div><div class="vc"><div class="vt">${c.vtx}</div></div>`}
@@ -32,9 +32,11 @@ else if(s.t=='verse')b=`<div class="vt">${c.vtx}</div><div class="rf">${e(s.ref)
 else if(s.t=='phrase')b=`<div class="vt ph">${hi(s.text)}</div><i class="ln"></i>`;
 else b=`<h2>${e(s.main)}</h2><i class="ln"></i>${s.sub?`<div class="t1">${e(s.sub)}</div>`:''}`;
 return`<i class="lb t"></i><i class="lb b"></i><div class="bd">${b}</div><div class="cn">${c.num} / ${c.tot}</div>`}
+// referência com as opções de traço e retângulo, junto do texto
+function refTxt(s,c,vt){const r=refDe(c.th);return`<div class="fx r${r[0]}" data-r="${r}" data-g="${c.th.tp?.['verse.ref']?.lh||1}"><div class="rf">${c.e(s.ref)}</div><div class="vt">${vt}</div>${r[1]=='c'?'<i class="tr"></i><i class="tr"></i>':''}</div>`}
 function st_au(s,c){const{e,hi}=c;let b;
 if(s.t=='cover')b=`<h1 class="ah">${e(s.sub)}</h1><div class="tt">${e(s.title)}</div>`;
-else if(s.t=='verse')b=`<div class="ap">${e(s.ref)}</div><div class="vt">${c.vtx}</div>`;
+else if(s.t=='verse')b=refTxt(s,c,c.vtx);
 else if(s.t=='phrase')b=`<div class="vt ph">${hi(s.text)}</div>`;
 else b=`<h2>${e(s.main)}</h2>${s.sub?`<div class="tt">${e(s.sub)}</div>`:''}`;
 return`<i class="ab a1"></i><i class="ab a2"></i><i class="ab a3"></i><div class="gl"></div><div class="cn">${c.num} / ${c.tot}</div><div class="bd">${b}</div>`}
@@ -58,8 +60,7 @@ return`${c.t?`<div class="pill pa">${e(c.t)}</div>`:''}<div class="pill pb">${c.
 function st_fg(s,c){const{e}=c,jn=x=>x.replace(/[^\s<>]+-[^\s<>]+/g,'<span class="nq">$&</span>'),cn=`<div class="cn">${c.num} / ${c.tot}</div>`;
 if(s.t=='cover')return CENA('')+'<i class="fgv"></i>'+naPlaca(`<h1 class="fh">${jn(e(s.sub))}</h1>`,`<div class="ft2">${jn(e(s.title))}</div>`)+cn;
 if(s.t=='end')return CENA('')+'<i class="fgv"></i>'+naPlaca(`<h2 class="fh">${jn(e(s.main))}</h2>`,`<div class="ft2">${jn(e(s.sub))}</div>`)+cn;
-const r=refDe(c.th),b=s.t=='verse'?`<div class="rf">${e(s.ref)}</div><div class="vt">${jn(c.vtx)}</div>${r[1]=='c'?'<i class="tr"></i><i class="tr"></i>':''}`:`<div class="vt ph">${jn(c.hi(s.text))}</div>`;
-return CENA('<i class="sb"></i>')+`<div class="fx r${r[0]}" data-r="${r}" data-g="${c.th.tp?.['verse.ref']?.lh||1}">${b}</div>`+cn}
+return CENA('<i class="sb"></i>')+(s.t=='verse'?refTxt(s,c,jn(c.vtx)):`<div class="fx"><div class="vt ph">${jn(c.hi(s.text))}</div></div>`)+cn}
 function st_cc(s,c){const{e,hi}=c,N=Math.max(1,+c.tot),gap=Math.min(22,Math.floor(560/N)),rl=Array.from({length:N},(_,i)=>`<i${i==c.u?' class="on"':''} style="margin-top:${i?gap:0}px"></i>`).join(''),
 ac=t=>{t=String(t||'');let i=t.lastIndexOf(' ');if(i<0)i=t.indexOf('-');return i<0?e(t):e(t.slice(0,i+1))+'<em>'+e(t.slice(i+1))+'</em>'};let b;
 if(s.t=='cover')b=`<h1>${ac(s.sub)}</h1><div class="sp">${e(s.title)}</div>`;
