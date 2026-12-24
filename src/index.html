@@ -18,14 +18,14 @@
 <label>Estilo</label><div id="sty" class="eg"></div>
 <div class="row"><button class="pri" onclick="gen()">Ler a palavra</button></div><div id="rv"></div></div></main>
 <main id="ed" class="scr" hidden>
-<div id="top"><button onclick="show('home');rec()" aria-label="Início">←</button><input id="ti" aria-label="Título" oninput="ttl(this.value)">
-<button id="bu" onclick="desfaz()" title="Desfazer (⌘Z)" aria-label="Desfazer">↶</button><button id="br" onclick="refaz()" title="Refazer (⇧⌘Z)" aria-label="Refazer">↷</button>
+<div id="top"><button onclick="show('home');rec()" title="Início" aria-label="Início">←</button><input id="ti" title="Nome da apresentação" aria-label="Nome da apresentação" oninput="ttl(this.value)">
+<button id="bu" onclick="desfaz()" title="Desfazer (⌘Z)" aria-label="Desfazer">↶</button><button id="br" onclick="refaz()" title="Refazer (⇧⌘Z)" aria-label="Refazer">↷</button><i></i>
 <button onclick="abreEstilos()">Estilos</button>
 <select id="trs" aria-label="Transição" onchange="P.tr=this.value;save()"><option value="fade">Transição: Fade</option><option value="slide">Transição: Deslize</option></select>
 <button onclick="dl(slug()+'-projeto.json',JSON.stringify(P),'application/json')">Salvar projeto</button><button onclick="dl(slug()+'.html',exportHTML(),'text/html')">Exportar HTML</button><button class="pri" onclick="play()">▶ Apresentar</button></div>
 <div id="bd"><aside id="th"></aside><section id="mid"><div id="pvw" class="bx"></div><div id="tb"></div><p class="mu dica">Clique no texto do slide para editar.</p></section><aside id="pp"></aside></div></main>
 <div id="mo" hidden onclick="if(event.target==this)this.hidden=true"><div class="mc"><div class="mh"><b>Escolha um estilo</b><button onclick="$('mo').hidden=true">Fechar</button></div><div id="eg2" class="eg"></div></div></div>
-<div id="pl" hidden><button id="x" onclick="stop()">✕ Fechar</button><iframe id="pf" title="Apresentação" allow="fullscreen; screen-wake-lock"></iframe></div>
+<div id="pl" hidden><button id="x" onclick="stop()" hidden>✕ Fechar</button><iframe id="pf" title="Apresentação" allow="fullscreen; screen-wake-lock"></iframe></div>
 <script>const BIBZ={bpm:"@@base64(dados/bpm.json.gz)@@",nbv:"@@base64(dados/nbv.json.gz)@@",liv:"@@base64(dados/liv.json.gz)@@"}</script>
 <script>
 @@include(js/01-temas.js)@@

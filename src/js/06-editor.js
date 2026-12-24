@@ -1,6 +1,6 @@
 /* ---- editor ---- */
 function mount(b,s,T){const k=P?P.slides.indexOf(s):-1;b.innerHTML='<div class="in">'+(T?sh(s,T,0,6,s.title||P?.title):sh(s,P.theme,k,P.slides.length,P.title))+'</div>';const i=b.firstChild;i.style.transform='scale('+b.clientWidth/1920+')';letras(i,s,T||P.theme);acerta(i);if(document.fonts&&document.fonts.status!='loaded')document.fonts.ready.then(()=>{if(i.isConnected)acerta(i)})}
-function R(){fixVS();$('ti').value=P.title;$('trs').value=P.tr||'fade';thumbs();pvm();props();barra()}
+function R(){fixVS();lugaresLogos();$('ti').value=P.title;$('trs').value=P.tr||'fade';thumbs();pvm();props();barra()}
 function pvm(){mount($('pvw'),P.slides[sel]);ligaEdicao();ligaLogos()}
 
 /* edição direto no slide */
