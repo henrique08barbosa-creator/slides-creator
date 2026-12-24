@@ -20,10 +20,10 @@
 <main id="ed" class="scr" hidden>
 <div id="top"><button onclick="show('home');rec()" title="Início" aria-label="Início">←</button><input id="ti" placeholder="Sem nome" title="Nome da apresentação" aria-label="Nome da apresentação" oninput="ttl(this.value)">
 <button id="bu" onclick="desfaz()" title="Desfazer (⌘Z)" aria-label="Desfazer">↶</button><button id="br" onclick="refaz()" title="Refazer (⇧⌘Z)" aria-label="Refazer">↷</button>
-<button id="es" class="gr" onclick="abreEstilos()">Estilos</button>
+<button id="es" class="gr" onclick="abreEstilos()" title="Trocar o estilo">Estilo</button>
 <button class="gr" onclick="dl(slug()+'-projeto.json',JSON.stringify(P),'application/json')" title="Salvar o projeto em um arquivo">Salvar</button><button class="gr" onclick="dl(slug()+'.html',exportHTML(),'text/html')" title="Baixar a apresentação em HTML">Exportar</button><button class="pri gr" onclick="play()">▶ Apresentar</button></div>
 <div id="bd"><aside id="th"></aside><section id="mid"><div id="pvw" class="bx"></div><div id="tb"></div><p class="mu dica">Clique para editar, arraste para mover e puxe um canto para mudar o tamanho.</p></section><aside id="pp"></aside></div></main>
-<div id="mo" hidden onclick="if(event.target==this)this.hidden=true"><div class="mc"><div class="mh"><b>Escolha um estilo</b><button onclick="$('mo').hidden=true">Fechar</button></div><div id="eg2" class="eg"></div></div></div>
+<div id="mo" hidden onclick="if(event.target==this)this.hidden=true"><div class="mc"><div class="mh"><b id="mt0">Escolha um estilo</b><button onclick="$('mo').hidden=true">Fechar</button></div><div id="eg2" class="eg"></div></div></div>
 <div id="pl" hidden><button id="x" onclick="stop()" hidden>✕ Fechar</button><iframe id="pf" title="Apresentação" allow="fullscreen; screen-wake-lock"></iframe></div>
 <script>const BIBZ={bpm:"@@base64(dados/bpm.json.gz)@@",nbv:"@@base64(dados/nbv.json.gz)@@",liv:"@@base64(dados/liv.json.gz)@@"}</script>
 <script>

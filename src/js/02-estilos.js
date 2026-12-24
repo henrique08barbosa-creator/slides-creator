@@ -42,8 +42,8 @@ else b=`<h2>${e(s.main)}</h2>${s.sub?`<div class="tt">${e(s.sub)}</div>`:''}`;
 const A=temEl(s,c.th,'an'),L=parseInt(c.th.bg.slice(1),16),claro=(L>>16&255)*.3+(L>>8&255)*.59+(L&255)*.11>120;
 return`<div class="fu${A?' an':''}${claro?' cl':''}">${'<i></i>'.repeat(A?8:1)}</div><i class="gr"></i>${temEl(s,c.th,'ca')?'<div class="gl"></div>':''}${temEl(s,c.th,'ct')?`<div class="cn">${c.num} / ${c.tot}</div>`:''}<div class="bd">${b}</div>`}
 function st_su(s,c){const{e,hi}=c,hr=`<div class="gd g1"></div><div class="gd g2"></div><div class="gd g3"></div><div class="hr"><span>${e(c.t)}</span><span>${c.num} / ${c.tot}</span><i></i></div>`;
-if(s.t=='cover')return hr+`<i class="sq"></i>${s.title?`<div class="st"><i></i>${e(s.title)}</div>`:''}<h1 class="sg">${e(s.sub)}</h1>`;
-if(s.t=='verse'){const z=Math.min(200,Math.floor(760/(Math.max(c.sp[1].length,1)*.62)));return hr+`<div class="sv"><div class="bb">${e(c.sp[0])}</div><div class="cv" style="font-size:${z}px">${e(c.sp[1])}</div></div><div class="vc"><div class="vt">${c.vtx}</div></div>`}
+if(s.t=='cover')return hr+`<i class="sq"></i><div class="bd"><h1 class="sg">${e(s.sub)}</h1>${s.title?`<div class="st"><i></i>${e(s.title)}</div>`:''}</div>`;
+if(s.t=='verse')return hr+`<div class="bd"><div class="rf">${e(s.ref)}</div><div class="vt">${c.vtx}</div></div>`;
 if(s.t=='phrase')return hr+`<div class="bd"><div class="vt ph">${hi(s.text)}</div><i class="ul"></i></div>`;
 const w=String(s.main||'').split(' '),a=w.shift();return hr+`<i class="sq"></i><div class="se"><h1 class="sg2">${e(a)}</h1><div class="st2">${e(w.join(' '))}</div></div>`}
 function st_pp(s,c){const{e,hi}=c,mk='<i class="mk"></i>';let b;
@@ -77,7 +77,7 @@ else b=`<h2>${e(s.main)}</h2><i class="or b"></i>${s.sub?`<div class="tt">${e(s.
 return`<div class="fr"></div><div class="bd">${b}</div><div class="cn">${c.num} / ${c.tot}</div>`}
 function st_bc(s,c){const{e,hi,F}=c;const cn=`<div class="cn">${c.num} / ${c.tot}</div>`;
 if(s.t=='cover')return`<div class="pn c"><i class="sh" style="width:640px;height:640px;left:-230px;bottom:-230px"></i>${F?'<i class="rn" style="width:230px;height:230px;left:380px;top:110px"></i>':''}</div>${cn}<div class="bd" style="left:790px;right:80px"><h1 class="bg1">${e(s.sub)}</h1><div class="tt">${e(s.title)}</div></div>`;
-if(s.t=='verse'){const cv=c.sp[1],z=Math.min(150,Math.floor(680/Math.max(cv.length,1)));return`<div class="pn v"><i class="sh" style="width:420px;height:420px;left:-150px;top:-150px"></i><div class="tx"><div class="bb">${e(c.sp[0])}</div><div class="cv" style="font-size:${z}px">${e(cv)}</div></div></div>${cn}<div class="vc"><div class="vt">${c.vtx}</div></div>`}
+if(s.t=='verse')return`<div class="pn v"><i class="sh" style="width:340px;height:340px;left:-170px;bottom:-110px"></i></div>${cn}<div class="bd"><div class="rf">${e(s.ref)}</div><div class="vt">${c.vtx}</div></div>`;
 if(s.t=='phrase')return`<i class="sh" style="width:760px;height:760px;right:-240px;bottom:-320px"></i>${cn}<div class="bd" style="left:var(--m);right:80px"><div class="vt ph">${hi(s.text)}</div></div>`;
 return`<i class="sh" style="width:900px;height:900px;right:-260px;top:140px"></i>${F?'<i class="rn" style="width:420px;height:420px;right:360px;top:60px"></i>':''}${cn}<div class="bd" style="left:var(--m);right:80px"><h2>${e(s.main)}</h2>${s.sub?`<div class="tt">${e(s.sub)}</div>`:''}</div>`}
 // linhas bem juntas: a letra passa da própria linha sem que falte espaço

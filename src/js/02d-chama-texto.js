@@ -36,7 +36,7 @@ function arrumaFg(raiz){const sl=raiz.querySelector('.sl'),fx=sl&&sl.querySelect
   // bloco no céu; os mais altos descem até ficar no meio do slide
   const h=fx.offsetHeight,c=462+68*Math.max(0,Math.min(1,(h-590)/290)),y=c-h/2,sb=sl.querySelector('.sb'),H=h*1.12+560;fx.style.top=y+'px';if(sb)sb.style.cssText=`left:365px;width:2040px;top:${c-34-H/2}px;height:${H}px`}
 // título de uma linha só (Pôster e Suíço) diminui até caber na tela
-function fitTitulo(raiz){const sl=raiz.querySelector('.sl'),z=sl?sl.getBoundingClientRect().width/1920||1:1;raiz.querySelectorAll('h1.g1,h1.sg,h1.sg2').forEach(h=>{const g=document.createRange();g.selectNodeContents(h);let f=parseFloat(getComputedStyle(h).fontSize);const lim=sl.getBoundingClientRect().left+1860*z;while(f>60&&g.getBoundingClientRect().right>lim){f-=4;h.style.fontSize=f+'px'}})}
+function fitTitulo(raiz){const sl=raiz.querySelector('.sl'),z=sl?sl.getBoundingClientRect().width/1920||1:1;raiz.querySelectorAll('h1.g1,h1.sg,h1.sg2').forEach(h=>{const g=document.createRange();g.selectNodeContents(h);let f=parseFloat(getComputedStyle(h).fontSize);const lim=sl.getBoundingClientRect().left+(h.matches('.sg')?1826:1860)*z;while(f>60&&g.getBoundingClientRect().right>lim){f-=4;h.style.fontSize=f+'px'}})}
 // encaixa os textos do slide depois de montado ou editado
 // abertura do Aurora: saudação ou título muito longos diminuem juntos até caber
 // abertura e obrigado dos estilos com desenho: a letra diminui até caber na área livre

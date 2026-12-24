@@ -15,7 +15,7 @@ pp:[['mo','Moldura','cve'],['tr','Traço colorido','cve'],['no','Nome da palavra
 ct:[['no','Nome da palavra','cve'],['ct','Contador','cve']],
 fg:[['fo','Fogo','cve'],['ra','Raios no céu','cve'],['so','Sombra atrás do texto','cve'],['ct','Contador','cve']],
 cc:[['ca','Cartão','v','cve'],['ve','Cartão vermelho','','cve'],['bo','Bolinhas','cve'],['no','Nome da palavra','cve'],['ct','Contador','cve']],
-mt:[['mo','Montanhas','cve'],['cr','Cruz na montanha','cve'],['ar','Pinheiros','cve'],['so','Sol','cve'],['no','Nome da palavra','','cve'],['ct','Contador','','cve']],
+mt:[['mo','Montanhas','cve'],['cr','Cruz na montanha','cve'],['ar','Pinheiros','cve'],['me','Pinheiros se mexendo','','cve'],['so','Sol','cve'],['no','Nome da palavra','','cve'],['ct','Contador','','cve']],
 jo:[['im','Gravura da abertura','c'],['lh','Linhas de cima e de baixo','cve'],['no','Nome da palavra','cve'],['ct','Número da página','cve']],
 fo:[['fo','Formas coloridas','cve'],['cr','Cruz entre as formas','cve'],['no','Nome da palavra','','cve'],['ct','Contador','','cve']],
 re:[['fa','Faixas','cve'],['no','Nome da palavra','','cve'],['ct','Contador','','cve']],
@@ -39,12 +39,13 @@ function poeEl(k,v){const T=P.theme,st=T.st||'glow',e=elDe(st,k);v=[...'cve'].fi
   if(st=='au'&&k!='ct'){if(k=='an'){if(v)T.an=v;else delete T.an}else if(v=='v')delete T.ca;else T.ca=v||'-';return}
   const o=JSON.parse(JSON.stringify(T.el||{}));if(v==e[2]){if(o[st])delete o[st][k]}else(o[st]??={})[k]=v;if(o[st]&&!Object.keys(o[st]).length)delete o[st];if(Object.keys(o).length)T.el=o;else delete T.el}
 const soma3=(a,b)=>[...'cve'].filter(p=>a.includes(p)||b.includes(p)).join('');
-// o cartão vermelho precisa do cartão: ligar um liga o outro, tirar o cartão tira o vermelho
-function acompanha(k){if((P.theme.st||'glow')!='cc')return;const c=ondeEl(P.theme,'ca'),v=ondeEl(P.theme,'ve');if(k=='ve')poeEl('ca',soma3(c,v));else if(k=='ca')poeEl('ve',[...v].filter(p=>c.includes(p)).join(''))}
+// o segundo só existe com o primeiro: ligar o segundo liga os dois, tirar o primeiro tira os dois
+const PAR={cc:['ca','ve'],mt:['ar','me']};
+function acompanha(k){const p=PAR[P.theme.st];if(!p)return;const[a,b]=p,c=ondeEl(P.theme,a),v=ondeEl(P.theme,b);if(k==b)poeEl(a,soma3(c,v));else if(k==a)poeEl(b,[...v].filter(p=>c.includes(p)).join(''))}
 function fechaEl(){save();R()}
 function parteEl(k,p){const v=ondeEl(P.theme,k);poeEl(k,v.includes(p)?v.replace(p,''):v+p);acompanha(k);fechaEl()}
 function viraEl(k){const s=P.slides[sel],T=P.theme,st=T.st||'glow';
-  if(s.el){const v=temEl(s,T,k)?0:1,g=s.el={...s.el,[st]:{...s.el[st],[k]:v}};if(st=='cc'){if(k=='ve'&&v)g[st].ca=1;if(k=='ca'&&!v)g[st].ve=0}}
+  if(s.el){const v=temEl(s,T,k)?0:1,g=s.el={...s.el,[st]:{...s.el[st],[k]:v}};const p=PAR[st];if(p){if(k==p[1]&&v)g[st][p[0]]=1;if(k==p[0]&&!v)g[st][p[1]]=0}}
   else{const ps=partesEl(elDe(st,k)),v=ondeEl(T,k);poeEl(k,ps.some(p=>v.includes(p))?'':elDe(st,k)[2]||ps.join(''));acompanha(k)}fechaEl()}
 function soEl(v){const s=P.slides[sel];if(v==!!s.el)return;if(v)s.el={};else delete s.el;fechaEl()}
 // a sombra do Chama fica: sem ela o texto some no céu

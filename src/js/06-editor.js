@@ -2,7 +2,7 @@
 // nome no alto dos slides: sem título na abertura, não aparece em nenhum
 const nomeTopo=()=>P.slides[0]?.t=='cover'&&!String(P.slides[0].title||'').trim()?'':P.title;
 function mount(b,s,T){const k=P?P.slides.indexOf(s):-1;b.innerHTML='<div class="in">'+(T?sh(s,T,0,6,s.t=='cover'?s.title:P?nomeTopo():''):sh(s,P.theme,k,P.slides.length,nomeTopo()))+'</div>';const i=b.firstChild;i.style.transform='scale('+b.clientWidth/1920+')';i.style.setProperty('--t0',-(performance.now()/1000%112)+'s');letras(i,s,T||P.theme);acerta(i);if(document.fonts&&document.fonts.status!='loaded')document.fonts.ready.then(()=>{if(i.isConnected)acerta(i)})}
-function R(){fixVS();lugaresLogos();$('ti').value=P.title;thumbs();pvm();props();barra()}
+function R(){fixVS();lugaresLogos();$('ti').value=P.title;$('es').innerHTML=`Estilo: <b>${nomeEstilo()}</b>`;thumbs();pvm();props();barra()}
 function pvm(){mount($('pvw'),P.slides[sel]);ligaEdicao();ligaMover();ligaLogos();molduraTexto()}
 
 /* edição direto no slide */
@@ -43,7 +43,8 @@ function divideSel(){const s=P.slides[sel],d=dividirEmDois(s);if(d.length<2){toa
 // vizinhos do slide atual que são pedaços da mesma passagem
 function faixa(){let a=sel,z=sel;const L=P.slides;while(a>0&&emendam(L[a-1],L[a]))a--;while(z<L.length-1&&emendam(L[z],L[z+1]))z++;return z>a?[a,z]:null}
 function juntaSel(){const f=faixa();if(!f)return;const[a,z]=f;P.slides.splice(a,z-a+1,juntar(P.slides.slice(a,z+1)));sel=a;save();R();toast('Passagem em um slide só. Use Dividir para separar de novo.')}
-function abreEstilos(){const s=P.slides[sel];$('mo').hidden=false;gradeEstilos($('eg2'),P.theme.st||'glow',s,k=>({...temaNovo(k),k:P.theme.k}),k=>{$('mo').hidden=true;settheme(k)})}
+const nomeEstilo=()=>STY.find(x=>x[0]==(P.theme.st||'glow'))?.[1]||'';
+function abreEstilos(){const s=P.slides[sel];$('mt0').textContent='Estilo atual: '+nomeEstilo();$('mo').hidden=false;gradeEstilos($('eg2'),P.theme.st||'glow',s,k=>({...temaNovo(k),k:P.theme.k}),k=>{$('mo').hidden=true;settheme(k)})}
 addEventListener('keydown',e=>{if($('ed').hidden||!$('pl').hidden)return;const m=e.metaKey||e.ctrlKey,campo=e.target.closest?.('input,textarea,select,[contenteditable=true]');
   if(e.key=='Escape'&&!$('mo').hidden){$('mo').hidden=true;return}if(m&&/^z$/i.test(e.key)&&!e.target.closest?.('[contenteditable=true]')){e.preventDefault();e.shiftKey?refaz():desfaz();return}
   if(campo)return;if(m&&/^d$/i.test(e.key)){e.preventDefault();dup()}else if(e.key=='ArrowDown'||e.key=='ArrowRight'){e.preventDefault();vai(sel+1)}else if(e.key=='ArrowUp'||e.key=='ArrowLeft'){e.preventDefault();vai(sel-1)}else if(e.key=='Backspace'||e.key=='Delete')rmSlide()});

@@ -8,3 +8,4 @@ html,body{margin:0;background:var(--pb)}html{scroll-snap-type:y mandatory}.pg{mi
 @media(prefers-reduced-motion:reduce){.pg,#bar{transition:none}}
 .js .pg .an i{visibility:hidden;transition:visibility 0s .4s}.js .pg.on .an i{visibility:visible;transition:none}
 .js .corre .pg{--p:min(100vw,calc(100vh*16/9));opacity:1;transition:transform .8s cubic-bezier(.6,0,.2,1);transform:translateX(var(--p))}.js .corre .pg.pv{transform:translateX(calc(-1*var(--p)))}.js .corre .pg.on{transform:none}
+.js .pg:not(.on) .pin path{animation-play-state:paused}
