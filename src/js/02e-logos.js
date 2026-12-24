@@ -22,7 +22,7 @@ function ocupado(sl){const O=sl.getBoundingClientRect(),z=O.width/1920||1,fg=sl.
   sl.querySelectorAll('.fr,.lb,.hb,.pn,.gl').forEach(e=>{const[a,b,c,d]=cx(e.getBoundingClientRect());ob.push([a,b-3,c,b+3],[a,d-3,c,d+3],[a-3,b,a+3,d],[c-3,b,c+3,d])});
   sl.querySelectorAll('.hd i,.rt,.rb,.ru,.vr,.vd,.bl,.ar,.pl,.ul,.ln,.pill,.rl,.sq,.mk,.or,.st i,.hr i,.cd,.rn,.sh,.tr:not([hidden])').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&r.height)ob.push(cx(r))});
   // faixa inclinada do Pôster: em fatias, para aproveitar o espaço que sobra embaixo dela
-  sl.querySelectorAll('.bn').forEach(e=>{const[a,b,c,d]=cx(e.getBoundingClientRect()),t=Math.tan(Math.PI/60),q=(c-a)*t,h=d-b-q;for(let x=a;x<c;x+=60)ob.push([x,b+(c-x-60)*t,x+60,b+(c-x)*t+h])});
+  sl.querySelectorAll('.bn').forEach(e=>ob.push(...tiras(e,cx)));
   if(fg){ob.push([110,140,820,860]);if(sl.matches('.cover,.end'))ob.push([880,312,1795,950])}return ob}
 // procura o melhor lugar para os logos ls; obs tem o que está ocupado em cada slide e o lugar é o mesmo em todos
 function lugarLivre(ls,obs,st,mg,p0){const larg=h=>ls.reduce((a,l)=>a+medeLogo(l,h)[0],0)+(ls.length-1)*h*.4,alt=h=>Math.max(...ls.map(l=>medeLogo(l,h)[1])),fg=st=='fg',m=Math.max(fg?125:mg||100,st=='ed'?120:st=='au'?225:0),borda=fg||st=='ci'?26:44,bons=[104,92,84,78,70,62],pq=[54,46];
@@ -56,7 +56,7 @@ function molduraLogo(guias=[]){const i=$('pvw').querySelector('.in');if(!i)retur
   const d=document.createElement('div');d.className='lgx';d.style.cssText=`left:${X-W/2-p}px;top:${Y-A/2-p}px;width:${W+2*p}px;height:${A+2*p}px;--u:${u}px`;['no','ne','so','se'].forEach(c=>{const b=document.createElement('i');b.className=c;b.onpointerdown=e=>pegaLogo(e,logoSel,c);d.append(b)});i.append(d);
   guias.forEach(([v,n])=>{const g=document.createElement('div');g.className='lgg';g.style.cssText=v?`left:${n}px;top:0;width:${1.5*u}px;height:1080px`:`top:${n}px;left:0;height:${1.5*u}px;width:1920px`;i.append(g)})}
 const cabeLogo=(l,X,Y,h)=>{const[W,A]=medeLogo(l,h);return[Math.max(W/2+8,Math.min(1912-W/2,X)),Math.max(A/2+8,Math.min(1072-A/2,Y)),h]};
-function pegaLogo(e,k,canto){if(e.button)return;e.preventDefault();e.stopPropagation();document.activeElement?.blur?.();logoSel=k;molduraLogo();const x=logoNo(k),l=x.dataset.l,[X0,Y0,h0]=lerLogo(x),[W0,A0]=medeLogo(l,h0),u=1920/$('pvw').clientWidth,px=e.clientX,py=e.clientY;let mexeu=false;
+function pegaLogo(e,k,canto){if(e.button)return;e.preventDefault();e.stopPropagation();document.activeElement?.blur?.();logoSel=k;txtSel='';molduraTexto();if(aba!='l'){aba='l';props()}molduraLogo();const x=logoNo(k),l=x.dataset.l,[X0,Y0,h0]=lerLogo(x),[W0,A0]=medeLogo(l,h0),u=1920/$('pvw').clientWidth,px=e.clientX,py=e.clientY;let mexeu=false;
   const move=v=>{if(v.pointerId!=e.pointerId)return;const dx=(v.clientX-px)*u,dy=(v.clientY-py)*u;if(!mexeu&&Math.hypot(dx,dy)<3*u)return;mexeu=true;const guias=[];let r;
     if(canto){const sx=canto[1]=='e'?1:-1,sy=canto[0]=='s'?1:-1,ax=X0-sx*W0/2,ay=Y0-sy*A0/2;let f=1+(dx*sx*W0+dy*sy*A0)/(W0*W0+A0*A0);
       // o canto oposto fica parado; não passa da borda nem some
@@ -79,7 +79,7 @@ addEventListener('keydown',e=>{if(!logoSel||!P||$('ed').hidden||!$('pl').hidden|
 
 /* painel */
 function caixaLogos(){const s=P.slides[sel],T=P.theme,L=logosDe(T),q=logosNo(s,T),so=!!s.lm,au=T.lg?.m?.[estLogo(T)]?.au,B=(f,n,on)=>`<button class="${on?'on':''}" aria-pressed="${on}" onclick="${f}">${n}</button>`,par=(t,a)=>'<label>'+t+'</label><div class="ab">'+a.join('')+'</div>',nota=t=>`<p class="mu" style="font-size:13px;margin:8px 0">${t}</p>`,tem=so?q:L.q,prop=P.slides.map((x,i)=>x.lm?i+1:0).filter(Boolean);
-  return'<div data-lg><h3>Logos</h3><div class="ab">'+[['k','Koinonia'],['c','Conecta']].map(([k,n])=>B(`alternaLogo('${k}')`,(tem.includes(k)?'✓ ':'')+n,tem.includes(k))).join('')+'</div>'+(L.q||so||prop.length?par('Mudar o logo em',[B('soEsteSlide(false)','Todos os slides',!so),B('soEsteSlide(true)','Só este slide',so)])
+  return'<div data-lg><div class="ab">'+[['k','Koinonia'],['c','Conecta']].map(([k,n])=>B(`alternaLogo('${k}')`,(tem.includes(k)?'✓ ':'')+n,tem.includes(k))).join('')+'</div>'+(L.q||so||prop.length?par('Mudar o logo em',[B('soEsteSlide(false)','Todos os slides',!so),B('soEsteSlide(true)','Só este slide',so)])
     +nota(so?'Este slide tem os logos do jeito dele. O que você mudar aqui não mexe nos outros.':!q&&L.q?'Os logos aparecem só no começo e no fim.':'Arraste o logo no slide para mudar de lugar e puxe um canto para mudar o tamanho.')
     +'<details'+(logoMais?' open':'')+' ontoggle="logoMais=this.open"><summary>Mais opções do logo</summary>'
     +((L.q+q).includes('k')?par('Formato da Koinonia',[B("mudaLogo('f','')",'Bloco',L.f=='k'),B("mudaLogo('f','h')",'Horizontal',L.f=='h')]):'')+par('Aparecem em',[B("mudaLogo('s','')",'Todos',!L.s),B("mudaLogo('s','1')",'Começo e fim',L.s)])+par('Lugar automático',[B("mudaLogo('p','c')",'Em cima',au&&L.p=='c'),B("mudaLogo('p','b')",'Embaixo',au&&L.p=='b')])

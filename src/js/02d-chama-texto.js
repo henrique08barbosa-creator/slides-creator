@@ -2,7 +2,7 @@
 const REFS=[['1a','Sem traço'],['1b','Retângulo'],['1c','Traço ao lado'],['2a','Sem traço, mais forte'],['2b','Retângulo, mais forte'],['2c','Traço, mais forte']];
 const refDe=T=>REFS.some(x=>x[0]==T.rl)?T.rl:'1c';
 function arrumaFg(raiz){const sl=raiz.querySelector('.s-fg'),fx=sl&&sl.querySelector('.fx');if(!fx)return;const z=sl.getBoundingClientRect().width/1920||1,R=fx.querySelector('.rf'),t=fx.querySelector('.vt'),F=fonteDe(t);
-  if(R){const m=fx.dataset.r,cx=m[1]=='b',e=cx?Math.max(2.6,F.f*.06):0,S=R.style;let q=Math.min(F.f*.92,Math.max(F.f*.74,28)),G;S.padding=S.margin='0';
+  if(R){const m=fx.dataset.r,cx=m[1]=='b',e=cx?Math.max(2.6,F.f*.06):0,S=R.style;let q=Math.min(F.f*.92,Math.max(F.f*.74,28)),G;R.dataset.b0=q;q*=lerZ(sl).ref||1;S.padding=S.margin='0';
     // referência muito comprida diminui até caber
     for(;;){S.fontSize=q+'px';if(q<=16||R.offsetWidth<=fx.clientWidth-(cx?q*.7+2*e:0))break;q-=1}G=fonteDe(R);
     const pv=q*.25,h=G.cap+2*pv;S.lineHeight=2*(pv+G.cap)-G.A+G.D+'px';S.height=h+'px';S.borderWidth=e+'px';S.borderRadius=q*.24+'px';
@@ -18,7 +18,7 @@ function arrumaFg(raiz){const sl=raiz.querySelector('.s-fg'),fx=sl&&sl.querySele
 // título de uma linha só (Pôster e Suíço) diminui até caber na tela
 function fitTitulo(raiz){const sl=raiz.querySelector('.sl'),z=sl?sl.getBoundingClientRect().width/1920||1:1;raiz.querySelectorAll('h1.g1,h1.sg,h1.sg2').forEach(h=>{const g=document.createRange();g.selectNodeContents(h);let f=parseFloat(getComputedStyle(h).fontSize);const lim=sl.getBoundingClientRect().left+1860*z;while(f>60&&g.getBoundingClientRect().right>lim){f-=4;h.style.fontSize=f+'px'}})}
 // encaixa os textos do slide depois de montado ou editado
-function acerta(raiz){fitTitulo(raiz);const v=raiz.querySelector('.vt');if(v)fit(v);fitPlaca(raiz);arrumaFg(raiz);arrumaLogos(raiz)}
+function acerta(raiz){tamanhos(raiz);fitTitulo(raiz);const v=raiz.querySelector('.vt');if(v)fit(v);limitaTamanhos(raiz);fitPlaca(raiz);arrumaFg(raiz);arrumaLogos(raiz)}
 function caixaRef(){const a=refDe(P.theme);return`<h3>Referência</h3><div class="rl6">${REFS.map(([k,n])=>`<button class="r${k}${k==a?' on':''}" title="${n}" aria-label="${n}" aria-pressed="${k==a}" onclick="mudaRef('${k}')"><span><b>Jo 3:16</b><i></i></span><small>${n}</small></button>`).join('')}</div><p class="mu" style="font-size:13px;margin:8px 0">Vale para todos os versículos.</p>`}
 function mudaRef(k){P.theme.rl=k;save();thumbs();pvm();props()}
 // na placa o agradecimento ocupa duas tábuas; nos outros estilos é uma frase só

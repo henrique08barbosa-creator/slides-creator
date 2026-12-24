@@ -100,7 +100,7 @@
 .s-fg .sb{position:absolute;pointer-events:none;mix-blend-mode:multiply;background:radial-gradient(ellipse closest-side,color-mix(in srgb,var(--bg) 74.3%,transparent) 0%,color-mix(in srgb,var(--bg) 73.8%,transparent) 30%,color-mix(in srgb,var(--bg) 71.9%,transparent) 45%,color-mix(in srgb,var(--bg) 67.7%,transparent) 55%,color-mix(in srgb,var(--bg) 60.6%,transparent) 63%,color-mix(in srgb,var(--bg) 51.7%,transparent) 70%,color-mix(in srgb,var(--bg) 39.5%,transparent) 77%,color-mix(in srgb,var(--bg) 25.4%,transparent) 84%,color-mix(in srgb,var(--bg) 13.2%,transparent) 90%,color-mix(in srgb,var(--bg) 4.7%,transparent) 95%,color-mix(in srgb,var(--bg) 0%,transparent) 100%)}
 .s-fg .fx{position:absolute;z-index:4;left:935px;width:865px;top:200px;text-align:left;color:var(--fg);font-synthesis:none}
 .s-fg .rf{position:relative;box-sizing:content-box;width:max-content;white-space:nowrap;border:0 solid;font:600 38px/1 var(--fb);letter-spacing:-.045em}.s-fg .r2 .rf{font-weight:700}
-.s-fg .tr{position:absolute;background:var(--fg)}.s-fg [hidden]{display:none}
+.s-fg .tr{position:absolute;background:var(--trc,var(--fg))}.s-fg [hidden]{display:none}
 .s-fg .vt{font:600 calc(52px*var(--k))/1.24 var(--fd);letter-spacing:-.045em;text-wrap:pretty;max-height:820px;overflow:visible}.s-fg .vt strong{font-weight:inherit;color:var(--ac)}.s-fg .vt i{opacity:.6}
 .s-fg .vt.ph{font-weight:700;font-size:calc(92px*var(--k));line-height:1.12;text-wrap:balance}
 .s-fg.al-c .fx{text-align:center}.s-fg.al-r .fx{text-align:right}.s-fg.al-c .rf{margin-inline:auto!important}.s-fg.al-r .rf{margin-left:auto!important}
@@ -160,3 +160,5 @@
 .sl.al-c .vt.ph,.sl.al-c .bd h2{margin-left:auto;margin-right:auto}.sl.al-r .vt.ph,.sl.al-r .bd h2{margin-left:auto}.sl.al-c .ru,.sl.al-c .ul,.sl.al-c .mk{margin-left:auto;margin-right:auto}.sl.al-r .ru,.sl.al-r .ul,.sl.al-r .mk{margin-left:auto}
 .sl .lgs{position:absolute;inset:0;z-index:30;pointer-events:none;color:var(--fg)}.sl .lgs svg{position:absolute;display:block;fill:currentColor;fill-rule:evenodd}.s-fg .lgs{color:#fff}
 .s-bc.phrase .lgs,.s-bc.end .lgs{color:var(--on)}
+
+.sl .vt{overflow:visible}

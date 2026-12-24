@@ -7,8 +7,8 @@ pl:(k,x)=>`<div class="pl ${k}">${x}</div>`,
 hd:`<div class="hd"><b>${e(t||'')}</b><i></i><em>${num} / ${tot}</em></div>`,
 sp:(r=>{const k=r.lastIndexOf(' ');return k>0?[r.slice(0,k),r.slice(k+1)]:[r,'']})(String(s.ref||''))};
 const f={glow:st_glow,ed:st_ed,po:st_po,se:st_se,bc:st_bc,ci:st_ci,au:st_au,su:st_su,pp:st_pp,ct:st_ct,fg:st_fg,cc:st_cc}[st]||st_glow;
-let v=vars(th);const fs=+s.fs||1;if(fs!=1)v+=`;--k:${th.k*fs}`+(th.vs&&s.t=='verse'?`;--vs:${Math.round(th.vs*fs)}px`:'');
-return`<div class="sl s-${st} ${s.t}${s.al?' al-'+s.al:''}" style="${v}">${f(s,c)}${logosHTML(s,th)}</div>`}
+let v=vars(th);const z=JSON.stringify(fatores(s,th));if(th.vs&&s.t=='verse'&&+s.tz?.text)v+=`;--vs:${Math.round((th.vs0||th.vs)*s.tz.text)}px`;
+return`<div class="sl s-${st} ${s.t}${s.al?' al-'+s.al:''}" ${z!='{}'?`data-z='${z}' `:''}style="${v}">${f(s,c)}${logosHTML(s,th)}</div>`}
 function st_glow(s,c){const{e,hi,F,O,pl,lens,ar}=c,orb=k=>O?`<i class="orb ${k}"></i>`:'';let o='',b='',x='';
 if(s.t=='cover'){o=orb('oc')+(F?pl('p1',lens)+pl('p2',ar):'');b=`<h1 class="dp hg">${e(s.sub)}</h1><div class="dp tt">${e(s.title)}</div>`}
 else if(s.t=='verse'){const cv=c.sp[1],z=cv.length<=6?124:cv.length<=8?96:cv.length<=11?72:54;o=orb('ov')+(F?pl('p3',lens):'');x=`<div class="vl dp"><div class="bk">${e(c.sp[0])}</div><div class="cv" style="font-size:${z}px">${e(cv)}</div></div><div class="vd"></div><div class="vc"><div class="vt">${c.vtx}</div></div>`}
@@ -78,6 +78,6 @@ if(s.t=='cover')return`<div class="pn c"><i class="sh" style="width:640px;height
 if(s.t=='verse'){const cv=c.sp[1],z=Math.min(150,Math.floor(680/Math.max(cv.length,1)));return`<div class="pn v"><i class="sh" style="width:420px;height:420px;left:-150px;top:-150px"></i><div class="tx"><div class="bb">${e(c.sp[0])}</div><div class="cv" style="font-size:${z}px">${e(cv)}</div></div></div>${cn}<div class="vc"><div class="vt">${c.vtx}</div></div>`}
 if(s.t=='phrase')return`<i class="sh" style="width:760px;height:760px;right:-240px;bottom:-320px"></i>${cn}<div class="bd" style="left:var(--m);right:80px"><div class="vt ph">${hi(s.text)}</div></div>`;
 return`<i class="sh" style="width:900px;height:900px;right:-260px;top:140px"></i>${F?'<i class="rn" style="width:420px;height:420px;right:360px;top:60px"></i>':''}${cn}<div class="bd" style="left:var(--m);right:80px"><h2>${e(s.main)}</h2>${s.sub?`<div class="tt">${e(s.sub)}</div>`:''}</div>`}
-function fit(v){const ph=v.classList.contains('ph'),sl=!ph&&v.closest('[style*="--vs"]');v.style.fontSize='';let f=parseFloat(getComputedStyle(v).fontSize);const poe=()=>sl?sl.style.setProperty('--vs',f+'px'):v.style.fontSize=f+'px';if(!sl)poe();
+function fit(v){const ph=v.classList.contains('ph'),sl=!ph&&v.closest('[style*="--vs"]');v.style.fontSize='';let f=parseFloat(getComputedStyle(v).fontSize);if(ph){v.dataset.b0=f;f*=lerZ(v.closest('.sl')).text||1}const poe=()=>sl?sl.style.setProperty('--vs',f+'px'):v.style.fontSize=f+'px';if(!sl)poe();
   const ov=()=>v.scrollHeight>v.clientHeight+f*.3||ph&&v.scrollWidth>v.clientWidth+2;while(ov()&&f>20){f-=2;poe()}}
 const esc=x=>String(x||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
