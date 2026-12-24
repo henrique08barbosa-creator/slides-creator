@@ -21,7 +21,8 @@ const placa=C=>{n=11;let s='';for(const x of[1010,1730])s+=`<path d="M${x-40} 93
  // sombra da placa nos postes e espessura à esquerda, acesa pelo fogo
  for(const x of[1010,1730]){let d='';for(let k=0;k<13;k++)d+=`M${x-29} ${f(672+alt+k*4.4)}l58 ${f(-3+J(3))}`;s+=tr(d,2,.7)}
  TB.forEach(([y,h],i)=>{const o=[0,7,-4][i];s+=pl([[X0+o-20,y+9],[X0+o+3,y+2],[X0+o+3,y+h-1],[X0+o-20,y+h-7]],C.f,3.8)+tr([.3,.55,.78].map(t=>`M${X0+o-16} ${f(y+6+h*t)}l12 -3`).join(''),1.8,.6)+tabua(X0+o,X1+[0,-8,4][i],y,h,C)});
- for(const x of[1010,1730]){s+=paraf(x,TB[0][0]+32);s+=paraf(x,TB[2][0]+alt/2)}
+ // só na tábua de cima: na de baixo o texto cortava o parafuso ao meio
+ for(const x of[1010,1730])s+=paraf(x,TB[0][0]+32);
  return s+capim(1002,934,150)+capim(1730,934,140)};
 return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">${placa(COR.mel)}</svg>`}
 function placaCSS(){const u=a=>`url("data:image/svg+xml,${encodeURIComponent(placaSVG(a)).replace(/'/g,'%27')}")`;return`.s-fg .plc{background-image:${u(96)}}.s-fg .plc.alta{background-image:${u(156)}}`}
@@ -30,15 +31,21 @@ const cxt=document.createElement('canvas').getContext('2d');
 const fonteDe=el=>{const c=getComputedStyle(el),f=parseFloat(c.fontSize);cxt.font=`${c.fontWeight} ${f}px ${c.fontFamily}`;if('fontStretch'in cxt)cxt.fontStretch=parseFloat(c.fontStretch)<90?'semi-condensed':'normal';const H=cxt.measureText('H');return{f,ls:parseFloat(c.letterSpacing)||0,lh:parseFloat(c.lineHeight)||f*1.2,A:H.fontBoundingBoxAscent,D:H.fontBoundingBoxDescent,cap:H.actualBoundingBoxAscent,css:cxt.font,st:cxt.fontStretch}};
 // cada letra visível com a posição que ela tem no texto
 function letrasDe(el){const w=document.createTreeWalker(el,4),g=document.createRange(),o=[];let n;while(n=w.nextNode())for(let i=0;i<n.length;i++){if(!n.data[i].trim())continue;g.setStart(n,i);g.setEnd(n,i+1);const r=g.getBoundingClientRect();if(r.width)o.push([n.data[i],r])}return o}
+// linhas do texto: [letras com os espaços, esquerda, direita, meio da altura]. Do navegador só vem onde cada linha começa e termina
+function linhasDe(el){const w=document.createTreeWalker(el,4),g=document.createRange(),o=[];let n,l,esp=false;while(n=w.nextNode())for(let i=0;i<n.length;i++){const c=n.data[i];if(!c.trim()){esp=true;continue}g.setStart(n,i);g.setEnd(n,i+1);const r=g.getBoundingClientRect();if(!r.width){if(l&&/\p{M}/u.test(c))l[0]+=c;continue}const y=(r.top+r.bottom)/2;if(!l||Math.abs(y-l[3])>r.height*.4)o.push(l=['',r.left,r.right,y]);else if(esp)l[0]+=' ';esp=false;l[0]+=c;l[1]=Math.min(l[1],r.left);l[2]=Math.max(l[2],r.right)}return o}
+// distância de cada letra ao começo da linha, medida pelo próprio aplicativo numa letra 10 vezes maior: assim o espaçamento é igual em todo navegador
+function passos(txt,F,ws){cxt.font=F.css.replace(/[\d.]+px/,F.f*10+'px');if('fontStretch'in cxt)cxt.fontStretch=F.st;const s=[...txt.normalize('NFC').toUpperCase()],m=x=>cxt.measureText(x).width/10;let e=0;const o=s.map((c,i)=>{const a=m(s.slice(0,i+1).join(''))-m(c)+i*F.ls+e*ws;if(c==' ')e++;return[c,a]});return[o,m(s.join(''))+(s.length-1)*F.ls+e*ws]}
 /* letra entalhada na madeira: desenhada como imagem a partir do texto editável, sem filtro SVG (que manchava em alguns computadores) */
 const ENT=new Map();
 function entalha(tb,el,k,sy){let im=tb.querySelector('.en');if(!im){im=new Image;im.className='en';im.alt='';tb.append(im)}
-  const B=tb.getBoundingClientRect(),z=B.width/905||1,E=el.getBoundingClientRect(),F=fonteDe(el),W=905,H=Math.round(B.height/z),cy=(E.top+E.height/2-B.top)/z,L=letrasDe(el).map(([c,r])=>[c.toUpperCase(),Math.round((r.left-B.left)/z*4)/4,Math.round(((r.top+r.bottom)/2/z-B.top/z-(F.A+F.D)/2+F.A)*4)/4]);
+  const B=tb.getBoundingClientRect(),z=B.width/905||1,E=el.getBoundingClientRect(),F=fonteDe(el),W=905,H=Math.round(B.height/z),cy=(E.top+E.height/2-B.top)/z,q=n=>Math.round(n*4)/4,ws=parseFloat(getComputedStyle(el).wordSpacing)||0,G=[],L=linhasDe(el).flatMap(([t,a,b,y])=>{const[o,w]=passos(t,F,ws),d=(b-a)/z-F.ls,sx=Math.abs(d/w-1)>.03?d/w:1,x0=((a+b)/2-B.left)/z-F.ls/2-w*sx/2,Y=q((y-B.top)/z-(F.A+F.D)/2+F.A);G.push([q(x0),Y,q(w*sx)]);return o.filter(p=>p[0]!=' ').map(([c,p])=>[c,q(x0+p*sx),Y,+sx.toFixed(3)])});
   if(!L.length){im.hidden=true;return}im.hidden=false;const id=JSON.stringify([F.css,F.st,H,Math.round(cy),L]);
   if(!ENT.has(id)){const Q=2,cv=()=>{const c=document.createElement('canvas');c.width=W*Q;c.height=H*Q;const x=c.getContext('2d');x.scale(Q,Q);x.font=F.css;if('fontStretch'in x)x.fontStretch=F.st;x.lineJoin='round';return x};
-    const poe=(x,dx,dy,modo,cor,lw)=>{x.save();x.globalCompositeOperation=modo;x.fillStyle=x.strokeStyle=cor;x.translate(dx,cy+dy);x.scale(1,sy);x.translate(0,-cy);for(const[c,a,b]of L){if(lw){x.lineWidth=lw;x.strokeText(c,a,b)}else x.fillText(c,a,b)}x.restore()};
+    const poe=(x,dx,dy,modo,cor,lw)=>{x.save();x.globalCompositeOperation=modo;x.fillStyle=x.strokeStyle=cor;x.translate(dx,cy+dy);x.scale(1,sy);x.translate(0,-cy);for(const[c,a,b,e]of L){x.save();x.translate(a,b);x.scale(e,1);if(lw){x.lineWidth=lw;x.strokeText(c,0,0)}else x.fillText(c,0,0);x.restore()}x.restore()};
     const aresta=(dx,dy,cor)=>{const x=cv();poe(x,0,0,'source-over',cor);poe(x,dx,dy,'destination-out','#000');return x.canvas};
-    const x=cv(),R=k==1?25:11;x.save();x.beginPath();x.rect(0,15,W,H-32);x.clip();for(let i=0;i<5;i++){x.globalAlpha=[.3,.45,.7,1,1][i];poe(x,0,0,'source-over','#c98a62',2*(R-i*R/9))}x.globalAlpha=1;x.restore();
+    const x=cv(),R=k==1?25:11;x.save();x.beginPath();x.rect(0,15,W,H-32);x.clip();for(let i=0;i<5;i++){x.globalAlpha=[.3,.45,.7,1,1][i];const e=R-i*R/9;poe(x,0,0,'source-over','#c98a62',2*e);
+      // limpa também os vãos entre as palavras, para não sobrar risco da madeira no meio do texto
+      x.save();x.translate(0,cy);x.scale(1,sy);x.translate(0,-cy);x.fillStyle='#c98a62';for(const[a,b,w]of G)x.fillRect(a-e/2,b-F.cap-e/2,w+e,F.cap+e);x.restore()}x.globalAlpha=1;x.restore();
     poe(x,.4*k,2.2*k,'source-over','#f3c391');poe(x,0,0,'source-over','#21143d',2.6*k);poe(x,0,0,'source-over','#4a2234');for(const c of[aresta(-.5*k,-1.3*k,'#a4523f'),aresta(1.6*k,5*k,'#160a20')])x.drawImage(c,0,0,W,H);
     if(ENT.size>40)ENT.clear();ENT.set(id,x.canvas.toDataURL())}
   if(im.src!=ENT.get(id))im.src=ENT.get(id)}
