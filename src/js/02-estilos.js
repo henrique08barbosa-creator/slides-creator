@@ -8,7 +8,7 @@ hd:`<div class="hd"><b>${e(t||'')}</b><i></i><em>${num} / ${tot}</em></div>`,
 sp:(r=>{const k=r.lastIndexOf(' ');return k>0?[r.slice(0,k),r.slice(k+1)]:[r,'']})(String(s.ref||''))};
 const f={glow:st_glow,ed:st_ed,po:st_po,se:st_se,bc:st_bc,ci:st_ci,au:st_au,su:st_su,pp:st_pp,ct:st_ct,fg:st_fg,cc:st_cc}[st]||st_glow;
 let v=vars(th);const z=JSON.stringify(fatores(s,th)),m=JSON.stringify(lugares(s,th));if(th.vs&&s.t=='verse'&&+s.tz?.text)v+=`;--vs:${Math.round((th.vs0||th.vs)*s.tz.text)}px`;
-return`<div class="sl s-${st} ${s.t}${s.al?' al-'+s.al:''}" ${z!='{}'?`data-z='${z}' `:''}${m!='{}'?`data-m='${m}' `:''}style="${v}">${f(s,c)}${logosHTML(s,th)}</div>`}
+return`<div class="sl s-${st} ${s.t}${s.al?' al-'+s.al:''}" ${z!='{}'?`data-z='${z}' `:''}${m!='{}'?`data-m='${m}' `:''}${+th.ds?.[s.t]?`data-d="${+th.ds[s.t]}" `:''}style="${v}">${f(s,c)}${logosHTML(s,th)}</div>`}
 function st_glow(s,c){const{e,hi,F,O,pl,lens,ar}=c,orb=k=>O?`<i class="orb ${k}"></i>`:'';let o='',b='',x='';
 if(s.t=='cover'){o=orb('oc')+(F?pl('p1',lens)+pl('p2',ar):'');b=`<h1 class="dp hg">${e(s.sub)}</h1><div class="dp tt">${e(s.title)}</div>`}
 else if(s.t=='verse'){const cv=c.sp[1],z=cv.length<=6?124:cv.length<=8?96:cv.length<=11?72:54;o=orb('ov')+(F?pl('p3',lens):'');x=`<div class="vl dp"><div class="bk">${e(c.sp[0])}</div><div class="cv" style="font-size:${z}px">${e(cv)}</div></div><div class="vd"></div><div class="vc"><div class="vt">${c.vtx}</div></div>`}
@@ -39,10 +39,10 @@ if(s.t=='cover')b=`<h1 class="ah">${e(s.sub)}</h1><div class="tt">${e(s.title)}<
 else if(s.t=='verse')b=refTxt(s,c,c.vtx);
 else if(s.t=='phrase')b=`<div class="vt ph">${hi(s.text)}</div>`;
 else b=`<h2>${e(s.main)}</h2>${s.sub?`<div class="tt">${e(s.sub)}</div>`:''}`;
-// abertura: fundo em degradê, cartão só se for ligado (th.ca). Cores animadas (th.an): 'c' só na abertura, 't' em todos
-const cv=s.t=='cover',an=th=>th.an=='t'||th.an=='c'&&cv,A=an(c.th),L=parseInt(c.th.bg.slice(1),16),claro=(L>>16&255)*.3+(L>>8&255)*.59+(L&255)*.11>120;
-const fundo=cv||A?`<div class="fu${A?' an':''}${claro?' cl':''}">${'<i></i>'.repeat(A?8:1)}</div><i class="gr"></i>`:'<i class="ab a1"></i><i class="ab a2"></i><i class="ab a3"></i>';
-return fundo+(cv?c.th.ca?'<div class="gl"></div>':'':`<div class="gl"></div><div class="cn">${c.num} / ${c.tot}</div>`)+`<div class="bd">${b}</div>`}
+// cartão (th.ca) e cores animadas (th.an): letras das partes em que valem, c abertura, v versículos e frases, e obrigado
+const p=s.t=='cover'?'c':s.t=='end'?'e':'v',A=auTem(c.th,'an').includes(p),L=parseInt(c.th.bg.slice(1),16),claro=(L>>16&255)*.3+(L>>8&255)*.59+(L&255)*.11>120;
+return`<div class="fu${A?' an':''}${claro?' cl':''}">${'<i></i>'.repeat(A?8:1)}</div><i class="gr"></i>${auTem(c.th,'ca').includes(p)?'<div class="gl"></div>':''}${p=='v'?`<div class="cn">${c.num} / ${c.tot}</div>`:''}<div class="bd">${b}</div>`}
+const auTem=(T,k)=>k=='ca'?({'1':'cv','-':''}[T.ca]??T.ca??'v'):({t:'cve'}[T.an]??T.an??'');
 function st_su(s,c){const{e,hi}=c,hr=`<div class="gd g1"></div><div class="gd g2"></div><div class="gd g3"></div><div class="hr"><span>${e(c.t)}</span><span>${c.num} / ${c.tot}</span><i></i></div>`;
 if(s.t=='cover')return hr+`<i class="sq"></i>${s.title?`<div class="st"><i></i>${e(s.title)}</div>`:''}<h1 class="sg">${e(s.sub)}</h1>`;
 if(s.t=='verse'){const z=Math.min(200,Math.floor(760/(Math.max(c.sp[1].length,1)*.62)));return hr+`<div class="sv"><div class="bb">${e(c.sp[0])}</div><div class="cv" style="font-size:${z}px">${e(c.sp[1])}</div></div><div class="vc"><div class="vt">${c.vtx}</div></div>`}
@@ -82,6 +82,8 @@ if(s.t=='cover')return`<div class="pn c"><i class="sh" style="width:640px;height
 if(s.t=='verse'){const cv=c.sp[1],z=Math.min(150,Math.floor(680/Math.max(cv.length,1)));return`<div class="pn v"><i class="sh" style="width:420px;height:420px;left:-150px;top:-150px"></i><div class="tx"><div class="bb">${e(c.sp[0])}</div><div class="cv" style="font-size:${z}px">${e(cv)}</div></div></div>${cn}<div class="vc"><div class="vt">${c.vtx}</div></div>`}
 if(s.t=='phrase')return`<i class="sh" style="width:760px;height:760px;right:-240px;bottom:-320px"></i>${cn}<div class="bd" style="left:var(--m);right:80px"><div class="vt ph">${hi(s.text)}</div></div>`;
 return`<i class="sh" style="width:900px;height:900px;right:-260px;top:140px"></i>${F?'<i class="rn" style="width:420px;height:420px;right:360px;top:60px"></i>':''}${cn}<div class="bd" style="left:var(--m);right:80px"><h2>${e(s.main)}</h2>${s.sub?`<div class="tt">${e(s.sub)}</div>`:''}</div>`}
+// linhas bem juntas: a letra passa da própria linha sem que falte espaço
+const folga=(v,f)=>f*.3+(v._junta?Math.max(0,v._junta*f/2):0);
 function fit(v){const ph=v.classList.contains('ph'),sl=!ph&&v.closest('[style*="--vs"]');v.style.fontSize='';let f=parseFloat(getComputedStyle(v).fontSize);if(ph){v.dataset.b0=f;f*=lerZ(v.closest('.sl')).text||1}const poe=()=>sl?sl.style.setProperty('--vs',f+'px'):v.style.fontSize=f+'px';if(!sl)poe();
-  const ov=()=>v.scrollHeight>v.clientHeight+f*.3||ph&&v.scrollWidth>v.clientWidth+2;while(ov()&&f>20){f-=2;poe()}}
+  const ov=()=>v.scrollHeight>v.clientHeight+folga(v,f)||ph&&v.scrollWidth>v.clientWidth+2;while(ov()&&f>20){f-=2;poe()}}
 const esc=x=>String(x||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');

@@ -3,8 +3,8 @@ const SLCSS=`@@include(css/slides.css)@@
 `;
 const FGIMG=chamaCSS()+placaCSS()+`@@include(css/fontes-chama.css)@@`;
 const FONTCSS=`@@include(css/fontes.css)@@`;
-const FONTX={cz:`@@include(css/fontes-cz.css)@@`,mc:`@@include(css/fontes-mc.css)@@`,ge:`@@include(css/fontes-ge.css)@@`};
-document.head.insertAdjacentHTML('beforeend','<style>'+FONTCSS+FONTX.cz+FONTX.mc+FONTX.ge+SLCSS+FGIMG+'</style>');
+const FONTX={cz:`@@include(css/fontes-cz.css)@@`,mc:`@@include(css/fontes-mc.css)@@`,ge:`@@include(css/fontes-ge.css)@@`,mo:`@@include(css/fontes-mo.css)@@`,ou:`@@include(css/fontes-ou.css)@@`,so:`@@include(css/fontes-so.css)@@`,nu:`@@include(css/fontes-nu.css)@@`,sg:`@@include(css/fontes-sg.css)@@`,os:`@@include(css/fontes-os.css)@@`,pf:`@@include(css/fontes-pf.css)@@`,lo:`@@include(css/fontes-lo.css)@@`,bi:`@@include(css/fontes-chama.css)@@`};
+document.head.insertAdjacentHTML('beforeend','<style>'+FONTCSS+Object.values(FONTX).slice(0,-1).join('')+SLCSS+FGIMG+'</style>');
 // fontes prontas antes de medir texto: sem isso o ajuste automático erra e corta versículos longos
 if(document.fonts){document.fonts.forEach(f=>f.load().catch(()=>{}));document.fonts.ready.then(()=>{if(P&&!editando())R()})}
 const STY=[['glow','Moderno'],['ed','Clássico'],['po','Pôster'],['se','Revista'],['bc','Blocos'],['ci','Cinema'],['au','Aurora'],['su','Suíço'],['pp','Papel'],['ct','Degradê'],['fg','Chama'],['cc','Preto e Coral']];
