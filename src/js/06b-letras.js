@@ -16,7 +16,7 @@ function letras(raiz,s,T){const sl=raiz.querySelector('.sl');if(!sl||!T.tp)retur
     if(o.u)el.style.textTransform=o.u;if(o.c){el.style.color=o.c;if(el.matches('.cv')){el.style.background='none';el.style.webkitTextFillColor=o.c}if(k=='ref')el.closest('.fx')?.style.setProperty('--trc',o.c)}
     // título não ganha linha nova por causa do espaçamento: a letra diminui um pouco
     if(!vt&&!el.closest('.s-fg,.fx'))while(f>22&&(passa(el)>antes+2||f>f0*.55&&linhas(lh*(o.lh||1))>n)){f-=2;el.style.fontSize=f+'px'}})}}
-const fontesUsadas=()=>[...new Set([{fg:'ge',mt:'mc',re:'mc',fo:'so',rv:'sg'}[P.theme.st]||'',...Object.values(P.theme.tp||{}).map(o=>o.f)].filter(f=>FONTX[f]))].map(f=>FONTX[f]).join('');
+const fontesUsadas=()=>[...new Set([{fg:'ge',mt:'mc',re:'mc',jo:'pf',fo:'so',rv:'sg'}[P.theme.st]||'',...Object.values(P.theme.tp||{}).map(o=>o.f)].filter(f=>FONTX[f]))].map(f=>FONTX[f]).join('');
 
 /* painel */
 let alvo='text';

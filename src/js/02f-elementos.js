@@ -16,6 +16,7 @@ ct:[['no','Nome da palavra','cve'],['ct','Contador','cve']],
 fg:[['fo','Fogo','cve'],['ra','Raios no céu','cve'],['so','Sombra atrás do texto','cve'],['ct','Contador','cve']],
 cc:[['ca','Cartão','v','cve'],['ve','Cartão vermelho','','cve'],['bo','Bolinhas','cve'],['no','Nome da palavra','cve'],['ct','Contador','cve']],
 mt:[['mo','Montanhas','cve'],['cr','Cruz na montanha','cve'],['ar','Pinheiros','cve'],['so','Sol','cve'],['no','Nome da palavra','','cve'],['ct','Contador','','cve']],
+jo:[['im','Gravura da abertura','c'],['lh','Linhas de cima e de baixo','cve'],['no','Nome da palavra','cve'],['ct','Número da página','cve']],
 fo:[['fo','Formas coloridas','cve'],['cr','Cruz entre as formas','cve'],['no','Nome da palavra','','cve'],['ct','Contador','','cve']],
 re:[['fa','Faixas','cve'],['no','Nome da palavra','','cve'],['ct','Contador','','cve']],
 rv:[['li','Linhas do mapa','cve'],['ca','Caminho até a cruz','c'],['no','Nome da palavra','','cve'],['ct','Contador','','cve']]};

@@ -194,5 +194,5 @@
 .sl.rfd :is(.kk,.bd>.rf,.rp,.cb,.hb span,.bk,.cv,.bb){color:var(--rt)}.rfd .rfx{background:var(--rb);border-color:var(--rb)}.rfd .vl .cv{background:none}
 .rff :is(.kk,.bd>.rf,.rp,.cb,.bk,.bb){font-weight:900}
 .s-po.rfz:not(.sem-fa),.s-bc.rfz:not(.sem-pa){--rb:var(--on);--rt:var(--ac)}.s-ct.rfz{--rb:var(--fg);--rt:var(--bg)}.s-cc.rfz .hl{--rb:#fff;--rt:#000}.s-cc.rfz{--rt:#fff}
-.rfz:is(.s-ed,.s-ci,.s-se,.s-pp,.s-mt,.s-fo,.s-re,.s-rv) .rfx{color:var(--ac)}.s-su.rfz .rfx,.s-glow.rfz .rfx{color:var(--ac)}
+.rfz:is(.s-ed,.s-ci,.s-se,.s-pp,.s-mt,.s-jo,.s-fo,.s-re,.s-rv) .rfx{color:var(--ac)}.s-su.rfz .rfx,.s-glow.rfz .rfx{color:var(--ac)}
 :is(.s-au,.s-fg) [data-r$=d] .rf{background:var(--fg);border-color:var(--fg);color:var(--bg)}

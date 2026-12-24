@@ -1,4 +1,4 @@
-/* ---- Montanha, Formas, Retrô e Relevo ----
+/* ---- Montanha, Jornal, Formas, Retrô e Relevo ----
    O desenho é um svg atrás do texto. O bloco do texto guarda em data-rg a área livre do slide, usada para mover e aumentar. */
 const sorte=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const guardado={},umaVez=(k,f)=>guardado[k]??=f();let idArte=0;
@@ -21,6 +21,21 @@ const D=umaVez('mt'+k,()=>{const L=[[640,120,3,1],[710,130,8,1.2],[790,130,15,1.
 const y1=!mo?1036:k=='c'?640:k=='v'?870:610,y0=temTopo(s,c)?122:44;
 return`<i class="ceu"></i>`+arte(`<defs>${[1,2,3,4,5,6].map(i=>`<linearGradient id="${id}${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--m${i})"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--m${i}) 72%,var(--m${Math.max(1,i-1)}))"/></linearGradient>`).join('')}<radialGradient id="${id}s"><stop offset="0" stop-color="#FFF6D8"/><stop offset=".3" stop-color="#FFF0C4" stop-opacity=".7"/><stop offset="1" stop-color="#FFE3A8" stop-opacity="0"/></radialGradient></defs>${so?`<circle cx="${sx}" cy="${sy}" r="420" fill="url(#${id}s)"/><circle cx="${sx}" cy="${sy}" r="112" fill="#FFFBEA"/>`:''}${mo?D.P.map((d,i)=>(i==2&&temEl(s,c.th,'cr')?`<path d="M${D.x-4} ${D.y+16}v-86h8v86zM${D.x-21} ${D.y-50}h42v8h-42z" style="fill:var(--m3)"/>`:'')+`<path d="${d}" fill="url(#${id}${i+1})"/>`).join(''):''}${mo&&temEl(s,c.th,'ar')?`<g style="fill:var(--m7)">${D.pi}</g>`:''}`)
 +(mo?zona(0,k=='c'?760:k=='v'?930:800,1920,400,'#fff'):'')+topoN(s,c,'mt',0,1920,56)+blocoN(0,1920,y0,y1,textoN(s,c))}
+
+// gravura do jornal: sol nascendo atrás dos montes, com a igreja no alto
+const gravura=()=>umaVez('jo',()=>{const X0=100,X1=1820,B=985,cx=960,cy=880,r=sorte(4);let o='';
+  for(let i=0;i<61;i++){// os raios da direção da cruz terminam antes da igreja, para ela ficar sobre o céu limpo
+  const a=Math.PI*(1+(i+.5)/61),z=i>52&&i<56,g=i%2||z,r1=g?172:152,r0=r()*160,r2=z?[430,500,455][i-53]:g?620+r0:1050,w=g?.0075:.0125,p=(R,q)=>`${(cx+Math.cos(a+q)*R).toFixed(1)} ${(cy+Math.sin(a+q)*R).toFixed(1)}`;o+=`<path d="M${p(r1,0)}L${p(r1+90,w)}L${p(r2,w*1.05)}L${p(r2+30,0)}L${p(r2,-w*1.05)}L${p(r1+90,-w)}Z"/>`}
+  o+=`<circle cx="${cx}" cy="${cy}" r="132" class="pa"/><circle cx="${cx}" cy="${cy}" r="132" fill="none" stroke-width="6" class="li"/>`;
+  const monte=(c,h,w,b,n,lado)=>{const f=x=>b-h*Math.exp(-(((x-c)/w)**2)),L=(d,q)=>{let s='';for(let x=X0;x<=X1;x+=20)s+=(s?'L':'M')+x+' '+(f(x)+d+q*Math.sin(x/57+d)).toFixed(1);return s};let s=`<path d="${L(0,0)}V${B}H${X0}Z" class="pa"/><path d="${L(0,0)}" fill="none" class="li" stroke-width="6"/>`;
+    // sombra em traços, mais grossos no lado longe do sol
+    for(let i=1;i<=n;i++)for(let x=X0;x<X1;x+=20){const y=f(x)+i*15,q=lado*(x-c)/w,t=Math.max(0,Math.min(1,.42+q*.55-i*.018+.1*Math.sin(x/31+i)));if(y>B||t<.06)continue;s+=`<path d="M${x} ${y.toFixed(1)}L${x+20.5} ${(f(x+20)+i*15).toFixed(1)}" class="li" stroke-width="${(t*9.5).toFixed(1)}"/>`}return s};
+  const mE=monte(330,190,330,965,16,-1),yI=965-150;
+  const ig=`<g transform="translate(1500 ${yI+4}) scale(.82)"><path d="M-95 60V-30L-30 -82 36 -30V60Z" class="pa li" stroke-width="5"/><path d="M36 60V-60L70 -150 104 -60V60Z" class="pa li" stroke-width="5"/><path d="M70 -148v-62M50 -188h40" class="li" stroke-width="8"/><path d="M36 -60h68M-95 -30h131" class="li" stroke-width="5"/><path d="M58 60V18a12 12 0 0 1 24 0V60ZM60 -18a10 10 0 0 1 20 0v24h-20ZM-74 -7V-13a8 8 0 0 1 16 0V-7ZM-39 -7V-13a8 8 0 0 1 16 0V-7ZM-4 -7V-13a8 8 0 0 1 16 0V-7Z"/></g>`;
+  let ca=`<path d="M${X0} 938Q960 900 ${X1} 938V${B}H${X0}Z" class="pa"/><path d="M${X0} 938Q960 900 ${X1} 938" fill="none" class="li" stroke-width="5"/>`;for(let i=-26;i<=26;i++){const a=960+i*21,b=960+i*74;ca+=`<path d="M${a} ${(919+Math.abs(i)*.35).toFixed(1)}L${b-7} ${B}H${b+9}Z"/>`}
+  return`<g clip-path="inset(0)">${o}${mE}${ig}${monte(1500,150,300,965,14,1)}${ca}</g>`});
+function st_jo(s,c){const k=letraDe(s),im=s.t=='cover'&&temEl(s,c.th,'im');
+return`<i class="gn"></i><div class="lh a"></div><div class="lh b"></div><div class="tl">${c.e(c.t)}</div><div class="cn">Página ${c.u+1}</div>`+(im?`<svg class="art gv" viewBox="100 640 1720 345" aria-hidden="true">${gravura()}</svg>`+zona(100,650,1720,335,'',1):'')+blocoN(0,1920,k=='v'?170:160,im?622:984,textoN(s,c,s.t=='end'?'<i class="ru"></i>':''))}
 
 function st_fo(s,c){const k=letraDe(s),fo=temEl(s,c.th,'fo'),cr=temEl(s,c.th,'cr'),D=umaVez('fo'+k,()=>{const r=sorte(k=='c'?14:k=='v'?22:33),C=['--x2','--x3','--ac','--a2','--a3','--fg'],pk=x=>{let c;do c=C[Math.floor(r()*6)];while(x&&x.includes(c));return c},F=c=>`style="fill:var(${c})"`;
   const pe=(x,y,z,cruz)=>{const a=pk(),b=pk([a]),q=pk([a,b]),t=Math.floor(r()*7),g=Math.floor(r()*4)*90,h=z/2,o=()=>[`<path d="M0 0H${z}A${z} ${z} 0 0 1 0 ${z}Z" ${F(b)}/>`,`<circle cx="${h}" cy="${h}" r="${h*.82}" ${F(b)}/><circle cx="${h}" cy="${h}" r="${h*.38}" ${F(q)}/>`,`<path d="M0 ${h}A${h} ${h} 0 0 1 ${z} ${h}Z" ${F(b)}/><path d="M0 ${z}A${h} ${h} 0 0 1 ${z} ${z}Z" ${F(q)}/>`,`<path d="M0 0L${z} ${z}H0Z" ${F(b)}/>`,[0,2,4].map(i=>`<rect y="${i*z/5}" width="${z}" height="${z/5}" ${F(b)}/>`).join(''),`<path d="M0 0A${h} ${h} 0 0 0 ${h} ${h}A${h} ${h} 0 0 0 0 ${z}Z M${z} 0A${h} ${h} 0 0 1 ${h} ${h}A${h} ${h} 0 0 1 ${z} ${z}Z" ${F(b)}/>`,`<path d="M0 0H${h}A${h} ${h} 0 0 1 ${h} ${z}H0Z" ${F(b)}/><circle cx="${h}" cy="${h}" r="${h*.3}" ${F(q)}/>`][t],

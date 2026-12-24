@@ -6,7 +6,7 @@ ar:`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" 
 pl:(k,x)=>`<div class="pl ${k}">${x}</div>`,
 hd:`<div class="hd"><b>${e(t||'')}</b><i></i><em>${num} / ${tot}</em></div>`,
 sp:(r=>{const k=r.lastIndexOf(' ');return k>0?[r.slice(0,k),r.slice(k+1)]:[r,'']})(String(s.ref||''))};
-const f={glow:st_glow,ed:st_ed,po:st_po,se:st_se,bc:st_bc,ci:st_ci,au:st_au,su:st_su,pp:st_pp,ct:st_ct,fg:st_fg,cc:st_cc,mt:st_mt,fo:st_fo,re:st_re,rv:st_rv}[st]||st_glow;
+const f={glow:st_glow,ed:st_ed,po:st_po,se:st_se,bc:st_bc,ci:st_ci,au:st_au,su:st_su,pp:st_pp,ct:st_ct,fg:st_fg,cc:st_cc,mt:st_mt,jo:st_jo,fo:st_fo,re:st_re,rv:st_rv}[st]||st_glow;
 const R=s.t=='verse'&&!REFX.includes(st)?refEst(th):'',G=st=='au'&&(s.t=='verse'||s.t=='phrase')?th.gr:null;let v=vars(th);if(G)v+=`;--gr:${G}`;const z=JSON.stringify(fatores(s,th)),m=JSON.stringify(lugares(s,th));if(th.vs&&s.t=='verse'&&+s.tz?.text)v+=`;--vs:${Math.round((th.vs0||th.vs)*s.tz.text)}px`;
 return`<div class="sl s-${st} ${s.t}${s.al?' al-'+s.al:''}${classesEl(s,th)}${R?` rfz rf${R[1]}${R[0]>1?' rff':''}`:''}"${R?` data-rf="${R}"`:''}${G!=null?` data-gr="${G}"`:''} ${z!='{}'?`data-z='${z}' `:''}${m!='{}'?`data-m='${m}' `:''}${+th.ds?.[s.t]?`data-d="${+th.ds[s.t]}" `:''}${s.t=='verse'&&(s.tz?.text!=null||th.vm&&th.vm!=1)?'data-u="1" ':''}style="${v}">${f(s,c)}${logosHTML(s,th)}</div>`}
 function st_glow(s,c){const{e,hi,F,O,pl,lens,ar}=c,orb=k=>O?`<i class="orb ${k}"></i>`:'';let o='',b='',x='';
