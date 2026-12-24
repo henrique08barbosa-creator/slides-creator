@@ -19,7 +19,7 @@ function poeLogo(x,X,Y,h){const[W,A]=medeLogo(x.dataset.l,h);x.dataset.g=[X,Y,h]
 // o que já ocupa o slide: textos, linhas, molduras e, no Chama, a casa e a placa
 function ocupado(sl){const O=sl.getBoundingClientRect(),z=O.width/1920||1,fg=sl.matches('.s-fg'),ob=[],cx=r=>[(r.left-O.left)/z,(r.top-O.top)/z,(r.right-O.left)/z,(r.bottom-O.top)/z];
   const w=document.createTreeWalker(sl,4),g=document.createRange();while(w.nextNode()){const n=w.currentNode;if(!n.data.trim()||n.parentElement.closest('.lgs,svg,style'))continue;g.selectNodeContents(n);for(const r of g.getClientRects())if(r.width)ob.push(cx(r))}
-  sl.querySelectorAll('.fr,.lb,.hb,.pn,.gl').forEach(e=>{const[a,b,c,d]=cx(e.getBoundingClientRect());ob.push([a,b-3,c,b+3],[a,d-3,c,d+3],[a-3,b,a+3,d],[c-3,b,c+3,d])});
+  sl.querySelectorAll('.fr,.lb,.hb,.pn,.gl').forEach(e=>{if(!e.offsetWidth)return;const[a,b,c,d]=cx(e.getBoundingClientRect());ob.push([a,b-3,c,b+3],[a,d-3,c,d+3],[a-3,b,a+3,d],[c-3,b,c+3,d])});
   sl.querySelectorAll('.hd i,.rt,.rb,.ru,.vr,.vd,.bl,.ar,.pl,.ul,.ln,.pill,.rl,.sq,.mk,.or,.st i,.hr i,.cd,.rn,.sh,.tr:not([hidden])').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&r.height)ob.push(cx(r))});
   // faixa inclinada do Pôster: em fatias, para aproveitar o espaço que sobra embaixo dela
   sl.querySelectorAll('.bn').forEach(e=>ob.push(...tiras(e,cx)));
@@ -39,7 +39,7 @@ function arrumaLogos(raiz){const el=raiz.querySelector('.lgs');if(!el)return;con
   corLogos(sl)}
 // em cima de um painel colorido, o logo usa a cor do texto do painel
 function corLogos(sl){const den=(x,q)=>[...sl.querySelectorAll(q)].some(e=>{const r=e.getBoundingClientRect(),a=x.getBoundingClientRect(),X=a.left+a.width/2,Y=a.top+a.height/2;return e.matches('.sh')?Math.hypot(X-r.left-r.width/2,Y-r.top-r.height/2)<r.width/2:X>r.left&&X<r.right&&Y>r.top&&Y<r.bottom});
-  sl.querySelectorAll('.lgs svg').forEach(x=>x.style.color=den(x,'.sh')?'var(--fg)':den(x,'.hb,.pn,.bn')?'var(--on)':'')}
+  sl.querySelectorAll('.lgs svg').forEach(x=>x.style.color=den(x,'.sh')?'var(--fg)':!sl.matches('.sem-fa,.sem-pa')&&den(x,'.hb,.pn,.bn')?'var(--on)':'')}
 // dá um lugar, igual em todos os slides, aos logos que a pessoa ainda não arrastou
 function lugaresLogos(){const T=P?.theme,L=T&&logosDe(T);if(!L||!L.q)return;const st=estLogo(T),lg=T.lg,m0=lg.m?.[st],ant=JSON.stringify(m0),m={...m0};
   if(!m.t){const t={};for(const k of'kc'){const p=lugarLogo(T,null,k);if(p)t[k]=p}m.t=t;if(!Object.keys(t).length)m.au=1}delete m.a;delete m.v;m.t={...m.t};if(m.au)m.t={};
