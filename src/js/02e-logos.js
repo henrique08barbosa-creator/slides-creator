@@ -44,7 +44,7 @@ function corLogos(sl){const den=(x,q)=>[...sl.querySelectorAll(q)].some(e=>{cons
 function lugaresLogos(){const T=P?.theme,L=T&&logosDe(T);if(!L||!L.q)return;const st=estLogo(T),lg=T.lg,m0=lg.m?.[st],ant=JSON.stringify(m0),m={...m0};
   if(!m.t){const t={};for(const k of'kc'){const p=lugarLogo(T,null,k);if(p)t[k]=p}m.t=t;if(!Object.keys(t).length)m.au=1}delete m.a;delete m.v;m.t={...m.t};if(m.au)m.t={};
   const falta=[...L.q].filter(k=>!m.t[k]);if(falta.length){const tipo=k=>k=='k'?L.f:'c',host=document.createElement('div');host.style.cssText='position:fixed;left:-99999px;top:0;width:1920px;height:1080px';document.body.append(host);
-    const fixos=[...L.q].filter(k=>m.t[k]).map(k=>caixaLogo(tipo(k),m.t[k])),obs=P.slides.filter(s=>!s.lm&&logosNo(s,T)).map(s=>{const i=P.slides.indexOf(s);host.innerHTML=sh(s,{...T,lg:undefined},i,P.slides.length,P.title);letras(host,s,T);acerta(host);return[...ocupado(host.firstChild),...fixos]});host.remove();
+    const fixos=[...L.q].filter(k=>m.t[k]).map(k=>caixaLogo(tipo(k),m.t[k])),obs=P.slides.filter(s=>!s.lm&&logosNo(s,T)).map(s=>{const i=P.slides.indexOf(s);host.innerHTML=sh(s,{...T,lg:undefined},i,P.slides.length,nomeTopo());letras(host,s,T);acerta(host);return[...ocupado(host.firstChild),...fixos]});host.remove();
     lugarLivre(falta.map(tipo),obs.length?obs:[[]],st,+T.mg,L.p).forEach((r,i)=>m.t[falta[i]]=r)}
   if(JSON.stringify(m)!=ant)T.lg={...lg,m:{...lg.m,[st]:m}}}
 

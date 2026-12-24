@@ -1,5 +1,7 @@
 /* ---- editor ---- */
-function mount(b,s,T){const k=P?P.slides.indexOf(s):-1;b.innerHTML='<div class="in">'+(T?sh(s,T,0,6,s.title||P?.title):sh(s,P.theme,k,P.slides.length,P.title))+'</div>';const i=b.firstChild;i.style.transform='scale('+b.clientWidth/1920+')';letras(i,s,T||P.theme);acerta(i);if(document.fonts&&document.fonts.status!='loaded')document.fonts.ready.then(()=>{if(i.isConnected)acerta(i)})}
+// nome no alto dos slides: sem título na abertura, não aparece em nenhum
+const nomeTopo=()=>P.slides[0]?.t=='cover'&&!String(P.slides[0].title||'').trim()?'':P.title;
+function mount(b,s,T){const k=P?P.slides.indexOf(s):-1;b.innerHTML='<div class="in">'+(T?sh(s,T,0,6,s.t=='cover'?s.title:P?nomeTopo():''):sh(s,P.theme,k,P.slides.length,nomeTopo()))+'</div>';const i=b.firstChild;i.style.transform='scale('+b.clientWidth/1920+')';letras(i,s,T||P.theme);acerta(i);if(document.fonts&&document.fonts.status!='loaded')document.fonts.ready.then(()=>{if(i.isConnected)acerta(i)})}
 function R(){fixVS();lugaresLogos();$('ti').value=P.title;$('trs').value=P.tr||'fade';thumbs();pvm();props();barra()}
 function pvm(){mount($('pvw'),P.slides[sel]);ligaEdicao();ligaLogos()}
 
@@ -9,7 +11,7 @@ const CAMPOS={cover:[['h1','sub'],['.tt,.t1,.st,.ft2,.sp,.bn span','title']],ver
 function ligaEdicao(){const r=$('pvw').querySelector('.sl'),s=P.slides[sel];
   CAMPOS[s.t].forEach(([q,k,rico])=>{const el=r.querySelector(q);if(!el)return;el.contentEditable='true';el.spellcheck=false;el.dataset.k=k;if(rico)el.dataset.rico=1;el.querySelectorAll('.rf').forEach(x=>x.contentEditable='false');
     el.onfocus=()=>{if(!s[k])el.textContent=''};
-    el.oninput=()=>{if(k=='title'&&s.title==P.title)$('ti').value=P.title=lerTexto(el);muda(s,k,lerTexto(el));const c=$('pp').querySelector(`[data-c=${k}]`);if(c)c.value=s[k];acerta(r.parentNode);clearTimeout(el.t);el.t=setTimeout(()=>miniatura(s),250)};
+    el.oninput=()=>{if(k=='title'&&s.title==P.title)$('ti').value=P.title=lerTexto(el);muda(s,k,lerTexto(el));const c=$('pp').querySelector(`[data-c=${k}]`);if(c)c.value=s[k];acerta(r.parentNode);clearTimeout(el.t);el.t=setTimeout(()=>k=='title'?thumbs():miniatura(s),250)};
     el.onpaste=e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain').replace(/\s+/g,' '))};
     el.onkeydown=e=>{e.stopPropagation();if(e.key=='Escape')el.blur();else if(e.key=='Enter'){e.preventDefault();if(rico||k!='ref')document.execCommand('insertLineBreak');else el.blur()}else if((e.metaKey||e.ctrlKey)&&/^[biu]$/i.test(e.key)){e.preventDefault();if(rico&&/b/i.test(e.key))destaca()}};
     el.onblur=()=>setTimeout(()=>{if(P.slides[sel]!=s||editando())return;if(k=='ref')trocaRef(s);const o=P.theme.vs;fixVS();if(o!=P.theme.vs)thumbs();else miniatura(s);pvm()},0)});
@@ -33,7 +35,7 @@ function buscaRef(){const s=P.slides[sel];if(trocaRef(s)){fixVS();thumbs();pvm()
 /* barra do slide */
 function barra(){const s=P.slides[sel],B=(t,f,l,x='')=>`<button title="${l}" aria-label="${l}" onmousedown="event.preventDefault()" onclick="${f}" ${x}>${t}</button>`,al=s.al||'';
   $('tb').innerHTML=(s.t=='verse'||s.t=='phrase'?B('Destacar','destaca()','Destacar a palavra selecionada (⌘B)'):'')+B('A−','tam(-.1)','Diminuir o texto deste slide')+B('A+','tam(.1)','Aumentar o texto deste slide')
-  +[['l','Esquerda'],['c','Centro'],['r','Direita']].map(([k,n])=>B(n,`alinha('${k}')`,'Alinhar: '+n,al==k?'class="on"':'')).join('')
+  +[['l','Esquerda'],['c','Centro'],['r','Direita']].map(([k,n])=>B(`<svg width="16" height="14" viewBox="0 0 16 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 1h14M${{l:1,c:4,r:7}[k]} 5h8M1 9h14M${{l:1,c:4,r:7}[k]} 13h8"/></svg>`,`alinha('${k}')`,'Alinhar: '+n,al==k?'class="on"':'')).join('')
   +(s.t=='verse'||s.t=='phrase'?B('Dividir','divideSel()','Dividir este slide em dois'):'')+(faixa()?B('Juntar','juntaSel()','Juntar esta passagem em um slide só'):'')+B('Duplicar','dup()','Duplicar slide')+B('Excluir','rmSlide()','Excluir slide')}
 function tam(d){const s=P.slides[sel];s.fs=Math.round(Math.max(.5,Math.min(1.8,(+s.fs||1)+d))*10)/10;if(s.fs==1)delete s.fs;save();miniatura(s);pvm()}
 function alinha(k){const s=P.slides[sel];if(s.al==k)delete s.al;else s.al=k;save();miniatura(s);pvm();barra()}
@@ -54,7 +56,7 @@ function mv(a,b){if(a==b)return;const x=P.slides.splice(a,1)[0];P.slides.splice(
 function add(i,t){const e=P.slides[P.slides.length-1].t=='end';i=Math.min(i,e?P.slides.length-1:P.slides.length);P.slides.splice(i,0,t=='verse'?{t,ref:'',text:''}:{t:'phrase',text:'Nova frase'});sel=i;save();R();foca(t=='verse'?'ref':'text')}
 function dup(){P.slides.splice(sel+1,0,JSON.parse(JSON.stringify(P.slides[sel])));sel++;norm();save();R()}
 function rmSlide(){if(P.slides.length<2)return;P.slides.splice(sel,1);sel=Math.min(sel,P.slides.length-1);save();R()}
-function ed(k,v){const s=P.slides[sel];clearTimeout(window.__vt);window.__vt=setTimeout(()=>{const o=P.theme.vs;fixVS();if(P.theme.vs!=o){save();thumbs();if(!editando())pvm()}},350);muda(s,k,v);miniatura(s);pvm()}
+function ed(k,v){const s=P.slides[sel];if(k=='title'&&s.title==P.title)$('ti').value=P.title=v;const topo=nomeTopo();clearTimeout(window.__vt);window.__vt=setTimeout(()=>{const o=P.theme.vs;fixVS();if(P.theme.vs!=o){save();thumbs();if(!editando())pvm()}},350);muda(s,k,v);nomeTopo()==topo?miniatura(s):thumbs();pvm()}
 const lum=c=>{const n=parseInt(c.slice(1),16),f=x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)};return .2126*f(n>>16&255)+.7152*f(n>>8&255)+.0722*f(n&255)};
 function th(k,v){P.theme[k]=k=='k'||k=='mg'?+v:v;if(k=='k'||k=='mg'||k=='ft')fixVS();if(k=='fk'){P.theme.fd=FN[v][0];P.theme.fb=FN[v][1]}if(k=='bg'&&P.theme.st!='fg'){P.theme.fg=lum(v)>.179?'#141416':'#F5F5F7';const fi=$('pp').querySelectorAll('input[type=color]')[1];if(fi)fi.value=P.theme.fg}save();thumbs();pvm()}
 function settheme(v){const{k,mg,dc,vm,tp,rl,lg}=P.theme;P.theme={...PAL[v],st:v,k,mg,dc,vm,...(tp?{tp}:{}),...(rl?{rl}:{}),...(lg?{lg}:{})};fimPlaca();save();R()}
@@ -72,11 +74,11 @@ function cols(T){const st=T.st||'glow',all=[...(st=='fg'?[['bg','Sombra do texto
 
 function fixVS(){if(!P)return;const vs=P.slides.filter(s=>s.t=='verse');if(!vs.length){delete P.theme.vs;delete P.theme.vs0;P.theme.vo=0;return}
 const T={...P.theme};delete T.vs;const host=document.createElement('div');host.style.cssText='position:fixed;left:-99999px;top:0;width:1920px;height:1080px';document.body.appendChild(host);
-const el=s=>{host.innerHTML=sh(s,T,0,P.slides.length,P.title);letras(host,s,T);return host.querySelector('.vt')};let best=1e9;const curtos=vs.filter(s=>(s.text||'').length<=450);
+const el=s=>{host.innerHTML=sh(s,T,0,P.slides.length,nomeTopo());letras(host,s,T);return host.querySelector('.vt')};let best=1e9;const curtos=vs.filter(s=>(s.text||'').length<=450);
 (curtos.length?curtos:vs).forEach(s=>{const v=el(s);if(!v)return;v.style.fontSize='';let f=parseFloat(getComputedStyle(v).fontSize);v.style.fontSize=f+'px';while(v.scrollHeight>v.clientHeight+f*.3&&f>18){f-=2;v.style.fontSize=f+'px'}best=Math.min(best,f)});
 host.remove();if(best>1e8)return;P.theme.vs0=best;vcount(Math.round(best*(P.theme.vm||1)))}
 function vcount(sz){const vs=P.slides.filter(s=>s.t=='verse'&&(s.text||'').length<=450),T={...P.theme};delete T.vs;const host=document.createElement('div');host.style.cssText='position:fixed;left:-99999px;top:0;width:1920px;height:1080px';document.body.appendChild(host);let n=0;
-vs.forEach(s=>{host.innerHTML=sh(s,T,0,P.slides.length,P.title);letras(host,s,T);const v=host.querySelector('.vt');if(!v)return;v.style.fontSize=sz+'px';if(v.scrollHeight>v.clientHeight+sz*.3)n++});host.remove();P.theme.vs=sz;P.theme.vo=n}
+vs.forEach(s=>{host.innerHTML=sh(s,T,0,P.slides.length,nomeTopo());letras(host,s,T);const v=host.querySelector('.vt');if(!v)return;v.style.fontSize=sz+'px';if(v.scrollHeight>v.clientHeight+sz*.3)n++});host.remove();P.theme.vs=sz;P.theme.vo=n}
 const vsWarn=()=>P.theme.vo?`⚠ ${P.theme.vo} versículo(s) não cabem neste tamanho; neles o texto fica um pouco menor`:'';
 function vm(v){P.theme.vm=+v;if(!P.theme.vs0){fixVS()}else vcount(Math.round(P.theme.vs0*P.theme.vm));save();thumbs();pvm();const a=$('vsv');if(a)a.textContent=P.theme.vs+'px';const w=$('vsw');if(w)w.innerHTML=vsWarn()}
 function vsBox(T){if(!P.slides.some(s=>s.t=='verse'))return'';return`<h3>Texto dos versículos</h3><label>Tamanho (igual em todos os slides) <b id="vsv">${T.vs||''}px</b></label><input type="range" min=".6" max="1.5" step=".05" value="${T.vm||1}" oninput="vm(this.value)"><div id="vsw" class="w" style="font-size:13px;margin-top:6px">${vsWarn()}</div><button style="margin-top:8px" onclick="vm(1);props()">Tamanho automático</button>${T.st=='cc'?`<label>Cartão do versículo</label><select onchange="th('cd',this.value);thumbs()"><option value=""${T.cd?'':' selected'}>Escuro</option><option value="hl"${T.cd=='hl'?' selected':''}>Vermelho</option></select>`:''}`}
@@ -93,3 +95,6 @@ ${T.st!='fg'?`<h3>Paletas</h3><div class="pa">${PALETAS.map((p,i)=>`<button titl
 ${T.st=='fg'?caixaRef():''}${vsBox(T)}
 <h3>Todos os slides</h3><label>Tamanho dos títulos e frases</label><input type="range" min=".7" max="1.3" step=".05" value="${T.k}" oninput="th('k',this.value)"><label>Margens</label><input type="range" min="60" max="260" step="10" value="${T.mg}" oninput="th('mg',this.value)">
 ${T.st=='glow'?`<label>Decoração</label><select onchange="th('dc',this.value)">${[['full','Completa'],['orb','Só o brilho'],['none','Nenhuma']].map(a=>`<option value="${a[0]}"${(T.dc||'full')==a[0]?' selected':''}>${a[1]}</option>`).join('')}</select>`:''}`}
+// ferramentas do slide: na barra de cima quando cabem, senão embaixo do slide
+function lugarBarra(){const t=$('tb'),cima=innerWidth>=1400;if(cima!=(t.parentNode==$('top')))cima?$('top').insertBefore(t,$('es')):$('pvw').after(t)}
+lugarBarra();addEventListener('resize',lugarBarra);

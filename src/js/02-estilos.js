@@ -20,8 +20,8 @@ if(s.t=='cover')b=`<h1 class="d1">${e(s.sub)}</h1><div class="ru"></div><div cla
 else if(s.t=='verse')b=`<div class="vb"><div class="vr"></div><div><div class="vt">${c.vtx}</div><div class="kk">${e(s.ref)}</div></div></div>`;
 else if(s.t=='phrase')b=`<div class="vt ph">${hi(s.text)}</div><div class="ru"></div>`;
 else b=`<h2>${e(s.main)}</h2><div class="ru"></div>${s.sub?`<div class="tt sb">${e(s.sub)}</div>`:''}`;
-return(s.t=='cover'||s.t=='end'?`<div class="vv"><span>${e(c.t)}</span><i></i></div>`:'')+ch+`<div class="bd">${b}</div>`}
-function st_po(s,c){const{e,hi}=c,cn=`<div class="tl">${e(c.t)}</div><div class="cn">${c.num} / ${c.tot}</div>`,bn=(x,top)=>{const z=Math.max(60,Math.min(170,Math.floor(1650/(Math.max(String(x).length,1)*.5))));return`<div class="bn" style="top:${top}px"><span style="font-size:${z}px">${e(x)}</span></div>`};
+return(s.t=='cover'||s.t=='end'?`${c.t?`<div class="vv"><span>${e(c.t)}</span><i></i></div>`:''}`:'')+ch+`<div class="bd">${b}</div>`}
+function st_po(s,c){const{e,hi}=c,cn=`<div class="tl">${e(c.t)}</div><div class="cn">${c.num} / ${c.tot}</div>`,bn=(x,top)=>{const z=Math.max(60,Math.min(170,Math.floor(1650/(Math.max(String(x).length,1)*.5))));return!String(x||'').trim()?'':`<div class="bn" style="top:${top}px"><span style="font-size:${z}px">${e(x)}</span></div>`};
 if(s.t=='cover')return cn+`<h1 class="g1">${e(s.sub)}</h1>`+bn(s.title,680);
 if(s.t=='verse'){const r=String(s.ref||''),z=Math.min(140,Math.floor(1700/(Math.max(r.length,1)*.46)));return cn+`<div class="hb"><span style="font-size:${z}px">${e(r)}</span></div><div class="bd"><div class="vt">${c.vtx}</div></div>`}
 if(s.t=='phrase')return cn+`<div class="bd"><div class="vt ph">${hi(s.text)}</div><i class="ul"></i></div>`;
@@ -39,7 +39,7 @@ else if(s.t=='phrase')b=`<div class="vt ph">${hi(s.text)}</div>`;
 else b=`<h2>${e(s.main)}</h2>${s.sub?`<div class="tt">${e(s.sub)}</div>`:''}`;
 return`<i class="ab a1"></i><i class="ab a2"></i><i class="ab a3"></i><div class="gl"></div><div class="cn">${c.num} / ${c.tot}</div><div class="bd">${b}</div>`}
 function st_su(s,c){const{e,hi}=c,hr=`<div class="gd g1"></div><div class="gd g2"></div><div class="gd g3"></div><div class="hr"><span>${e(c.t)}</span><span>${c.num} / ${c.tot}</span><i></i></div>`;
-if(s.t=='cover')return hr+`<i class="sq"></i><div class="st"><i></i>${e(s.title)}</div><h1 class="sg">${e(s.sub)}</h1>`;
+if(s.t=='cover')return hr+`<i class="sq"></i>${s.title?`<div class="st"><i></i>${e(s.title)}</div>`:''}<h1 class="sg">${e(s.sub)}</h1>`;
 if(s.t=='verse'){const z=Math.min(200,Math.floor(760/(Math.max(c.sp[1].length,1)*.62)));return hr+`<div class="sv"><div class="bb">${e(c.sp[0])}</div><div class="cv" style="font-size:${z}px">${e(c.sp[1])}</div></div><div class="vc"><div class="vt">${c.vtx}</div></div>`}
 if(s.t=='phrase')return hr+`<div class="bd"><div class="vt ph">${hi(s.text)}</div><i class="ul"></i></div>`;
 const w=String(s.main||'').split(' '),a=w.shift();return hr+`<i class="sq"></i><div class="se"><h1 class="sg2">${e(a)}</h1><div class="st2">${e(w.join(' '))}</div></div>`}
@@ -54,7 +54,7 @@ if(s.t=='cover')b=`<h1 class="dd">${e(s.sub)}</h1><div class="tt">${e(s.title)}<
 else if(s.t=='verse')b=`<div class="rp">${e(s.ref)}</div><div class="vt">${c.vtx}</div>`;
 else if(s.t=='phrase')b=`<div class="vt ph">${hi(s.text)}</div>`;
 else b=`<h2>${e(s.main)}</h2>${s.sub?`<div class="tt">${e(s.sub)}</div>`:''}`;
-return`<div class="pill pa">${e(c.t)}</div><div class="pill pb">${c.num} / ${c.tot}</div><div class="bd">${b}</div>`}
+return`${c.t?`<div class="pill pa">${e(c.t)}</div>`:''}<div class="pill pb">${c.num} / ${c.tot}</div><div class="bd">${b}</div>`}
 function st_fg(s,c){const{e}=c,jn=x=>x.replace(/[^\s<>]+-[^\s<>]+/g,'<span class="nq">$&</span>'),cn=`<div class="cn">${c.num} / ${c.tot}</div>`;
 if(s.t=='cover')return CENA('')+'<i class="fgv"></i>'+naPlaca(`<h1 class="fh">${jn(e(s.sub))}</h1>`,`<div class="ft2">${jn(e(s.title))}</div>`)+cn;
 if(s.t=='end')return CENA('')+'<i class="fgv"></i>'+naPlaca(`<h2 class="fh">${jn(e(s.main))}</h2>`,`<div class="ft2">${jn(e(s.sub))}</div>`)+cn;

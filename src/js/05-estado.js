@@ -12,7 +12,7 @@ const desfaz=()=>volta(H.u,H.r),refaz=()=>volta(H.r,H.u);
 function botoesHist(){$('bu').disabled=!H.u.length;$('br').disabled=!H.r.length}
 
 function show(n){['home','nw','ed'].forEach(x=>$(x).hidden=x!=n)}
-function rec(){const s=Object.values(store()).sort((a,b)=>b.up-a.up);$('rec').innerHTML=s.length?s.map(p=>`<div class="it"><span onclick="openP('${p.id}')">${esc(p.title)} <small class="mu">· ${p.slides.length} slides</small></span><button onclick="delP('${p.id}',this)">Excluir</button></div>`).join(''):'<p class="mu">Nenhuma apresentação salva ainda.</p>'}
+function rec(){const s=Object.values(store()).sort((a,b)=>b.up-a.up);$('rec').innerHTML=s.length?s.map(p=>`<div class="it"><span onclick="openP('${p.id}')">${esc(p.title||'Sem nome')} <small class="mu">· ${p.slides.length} slides</small></span><button onclick="delP('${p.id}',this)">Excluir</button></div>`).join(''):'<p class="mu">Nenhuma apresentação salva ainda.</p>'}
 function delP(id,b){if(!b.dataset.a){b.dataset.a=1;b.textContent='Confirmar?';setTimeout(()=>{b.dataset.a='';b.textContent='Excluir'},3000);return}const s=store();delete s[id];try{localStorage.setItem('gsc',JSON.stringify(s))}catch(e){}rec()}
 function toast(m){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.hidden=false;clearTimeout(t.k);t.k=setTimeout(()=>t.hidden=true,3500)}
 
