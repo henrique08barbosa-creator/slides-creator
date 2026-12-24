@@ -19,10 +19,10 @@ function toast(m){let t=$('toast');if(!t){t=document.createElement('div');t.id='
 /* nova apresentação */
 let IT=null,estilo='r',dividirLongos=false;
 const modo=()=>document.querySelector('[name=md]:checked').value;
-function gradeEstilos(el,atual,slide,tema,ao,surpresa){el.innerHTML='';if(surpresa){const b=document.createElement('button');b.className='ec'+(atual=='r'?' on':'');b.innerHTML='<div class="bx sur">🎲</div><span>Sortear</span>';b.onclick=()=>ao('r');el.appendChild(b)}
-  STY.forEach(([k,n])=>{const b=document.createElement('button');b.className='ec tb'+(k==atual?' on':'');b.innerHTML=`<div class="bx"></div><em>${n}</em>`;b.onclick=()=>ao(k);el.appendChild(b);mount(b.firstChild,slide,tema(k))})}
+function gradeEstilos(el,atual,slide,tema,ao,surpresa){el.innerHTML='';const sorteia=()=>{const b=document.createElement('button');b.className='ec'+(atual=='r'?' on':'');b.innerHTML='<div class="bx sur">🎲</div><span>Sortear</span>';b.onclick=()=>ao('r');el.appendChild(b)};
+  STY.forEach(([k,n])=>{const b=document.createElement('button');b.className='ec tb'+(k==atual?' on':'');b.innerHTML=`<div class="bx"></div><em>${n}</em>`;b.onclick=()=>ao(k);el.appendChild(b);mount(b.firstChild,slide,tema(k))});if(surpresa)sorteia()}
 const temaNovo=k=>({...PAL[k],st:k,k:1,mg:100,dc:'full'});
-function estilosNovo(){gradeEstilos($('sty'),estilo,{t:'cover',sub:'Bem-vindos',title:'Título da palavra'},temaNovo,k=>{estilo=k;[...$('sty').children].forEach((b,i)=>b.classList.toggle('on',(i?STY[i-1][0]:'r')==k))},1)}
+function estilosNovo(){gradeEstilos($('sty'),estilo,{t:'cover',sub:'Bem-vindos',title:'Título da palavra'},temaNovo,k=>{estilo=k;[...$('sty').children].forEach((b,i)=>b.classList.toggle('on',(STY[i]?.[0]||'r')==k))},1)}
 function nw(){$('tt').value=$('tx').value='';$('tt').dataset.m='';$('rv').innerHTML='';IT=null;show('nw');estilosNovo();BIBP.then(()=>setTimeout(indice,300))}
 $('tx').oninput=()=>{if(!$('tt').dataset.m)$('tt').value=tituloDe($('tx').value.split('\n').map(s=>s.trim())).t};$('tt').oninput=()=>$('tt').dataset.m=1;
 async function gen(){const t=$('tx').value.trim();if(!t){toast('Cole a palavra primeiro.');$('tx').focus();return}await BIBP;if(!BIB){toast('Este navegador não abriu a Bíblia embutida. Atualize o navegador.');return}

@@ -12,9 +12,9 @@ ci:[['ba','Barras de cinema','cve'],['tr','Traço','cve','cve','f'],['ct','Conta
 au:[['ca','Cartão de vidro','v','cve'],['an','Cores trocando devagar','','cve'],['ct','Contador','v','cve']],
 su:[['gr','Linhas da grade','cve'],['qu','Quadrado','ce'],['tr','Traço colorido','cv','cv','f'],['no','Nome da palavra','cve'],['lc','Linha do alto','cve'],['ct','Contador','cve']],
 pp:[['mo','Moldura','cve'],['tr','Traço colorido','cve'],['no','Nome da palavra','cve'],['ct','Contador','cve']],
-ct:[['et','Etiqueta da referência','v','v','q'],['no','Nome da palavra','cve'],['ct','Contador','cve']],
+ct:[['no','Nome da palavra','cve'],['ct','Contador','cve']],
 fg:[['fo','Fogo','cve'],['ra','Raios no céu','cve'],['so','Sombra atrás do texto','cve'],['ct','Contador','cve']],
-cc:[['ca','Cartão','v','cve'],['ve','Cartão vermelho','','cve'],['et','Etiqueta da referência','v','v','q'],['bo','Bolinhas','cve'],['no','Nome da palavra','cve'],['ct','Contador','cve']]};
+cc:[['ca','Cartão','v','cve'],['ve','Cartão vermelho','','cve'],['bo','Bolinhas','cve'],['no','Nome da palavra','cve'],['ct','Contador','cve']]};
 const letraDe=s=>s.t=='cover'?'c':s.t=='end'?'e':'v',elDe=(st,k)=>(ELEM[st]||[]).find(e=>e[0]==k);
 // em que partes o elemento está ligado
 function ondeEl(T,k){const st=T.st||'glow';if(st=='au'&&k=='ca')return{'1':'cv','-':''}[T.ca]??T.ca??'v';if(st=='au'&&k=='an')return{t:'cve'}[T.an]??T.an??'';return T.el?.[st]?.[k]??elDe(st,k)?.[2]??''}
@@ -46,4 +46,4 @@ function soEl(v){const s=P.slides[sel];if(v==!!s.el)return;if(v)s.el={};else del
 function todosEl(padrao){const s=P.slides[sel],T=P.theme,st=T.st||'glow';if(s.el){s.el={...s.el};if(padrao)delete s.el[st];else s.el[st]=Object.fromEntries(ELEM[st].filter(e=>e[0]!='so').map(e=>[e[0],0]))}
   else for(const e of ELEM[st])poeEl(e[0],padrao||e[0]=='so'?e[2]:'');fechaEl()}
 // projetos antigos: "Decoração" do Moderno e cartão vermelho viram elementos
-function elAntigo(){const T=P.theme,d=T.dc;if(d&&d!='full'){T.el={...T.el};T.el.glow={le:'',se:'',bl:'',...(d=='none'?{or:''}:{}),...T.el.glow};T.el.bc={an:'',...T.el.bc}}T.dc='full';if(T.cd=='hl')T.el={...T.el,cc:{ve:'v',...T.el?.cc}};delete T.cd}
+function elAntigo(){const T=P.theme,d=T.dc;for(const k of['ct','cc'])if(T.el?.[k]?.et===''){T.rs={[k]:'1a',...T.rs};delete T.el[k].et}if(d&&d!='full'){T.el={...T.el};T.el.glow={le:'',se:'',bl:'',...(d=='none'?{or:''}:{}),...T.el.glow};T.el.bc={an:'',...T.el.bc}}T.dc='full';if(T.cd=='hl')T.el={...T.el,cc:{ve:'v',...T.el?.cc}};delete T.cd}

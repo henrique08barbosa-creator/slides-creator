@@ -50,3 +50,5 @@ a.btn{text-decoration:none;font-size:13px}.ab{margin-bottom:12px;display:grid;gr
 .sts{display:flex;gap:6px}.sts select{flex:1;min-width:0}.sts button{flex:none;width:36px;padding:0;font-size:20px}.ab.tres{grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:6px}.ab.tres button{padding:9px 2px;font-size:12.5px}
 .el{padding:10px 0;border-top:1px solid var(--l)}.eh{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px}.el .ab{margin:9px 0 0}.sw{position:relative;flex:none;width:42px;height:24px;padding:0;border-radius:99px;background:#3a3a3c}.sw::after{content:'';position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}.sw[aria-checked=true]{background:var(--a);border-color:var(--a)}.sw[aria-checked=true]::after{left:20px}
 .ab.peq button{padding:9px 4px;font-size:13px}
+.rl6 .r1d b,.rl6 .r2d b{background:#fff;color:#111;border-radius:4px;padding:4px 5px}
+.ec .bx{text-align:left}

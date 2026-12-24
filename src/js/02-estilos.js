@@ -7,8 +7,8 @@ pl:(k,x)=>`<div class="pl ${k}">${x}</div>`,
 hd:`<div class="hd"><b>${e(t||'')}</b><i></i><em>${num} / ${tot}</em></div>`,
 sp:(r=>{const k=r.lastIndexOf(' ');return k>0?[r.slice(0,k),r.slice(k+1)]:[r,'']})(String(s.ref||''))};
 const f={glow:st_glow,ed:st_ed,po:st_po,se:st_se,bc:st_bc,ci:st_ci,au:st_au,su:st_su,pp:st_pp,ct:st_ct,fg:st_fg,cc:st_cc}[st]||st_glow;
-let v=vars(th);const z=JSON.stringify(fatores(s,th)),m=JSON.stringify(lugares(s,th));if(th.vs&&s.t=='verse'&&+s.tz?.text)v+=`;--vs:${Math.round((th.vs0||th.vs)*s.tz.text)}px`;
-return`<div class="sl s-${st} ${s.t}${s.al?' al-'+s.al:''}${classesEl(s,th)}" ${z!='{}'?`data-z='${z}' `:''}${m!='{}'?`data-m='${m}' `:''}${+th.ds?.[s.t]?`data-d="${+th.ds[s.t]}" `:''}${s.t=='verse'&&(s.tz?.text!=null||th.vm&&th.vm!=1)?'data-u="1" ':''}style="${v}">${f(s,c)}${logosHTML(s,th)}</div>`}
+const R=s.t=='verse'&&!REFX.includes(st)?refEst(th):'',G=st=='au'&&(s.t=='verse'||s.t=='phrase')?th.gr:null;let v=vars(th);if(G)v+=`;--gr:${G}`;const z=JSON.stringify(fatores(s,th)),m=JSON.stringify(lugares(s,th));if(th.vs&&s.t=='verse'&&+s.tz?.text)v+=`;--vs:${Math.round((th.vs0||th.vs)*s.tz.text)}px`;
+return`<div class="sl s-${st} ${s.t}${s.al?' al-'+s.al:''}${classesEl(s,th)}${R?` rfz rf${R[1]}${R[0]>1?' rff':''}`:''}"${R?` data-rf="${R}"`:''}${G!=null?` data-gr="${G}"`:''} ${z!='{}'?`data-z='${z}' `:''}${m!='{}'?`data-m='${m}' `:''}${+th.ds?.[s.t]?`data-d="${+th.ds[s.t]}" `:''}${s.t=='verse'&&(s.tz?.text!=null||th.vm&&th.vm!=1)?'data-u="1" ':''}style="${v}">${f(s,c)}${logosHTML(s,th)}</div>`}
 function st_glow(s,c){const{e,hi,F,O,pl,lens,ar}=c,orb=k=>O?`<i class="orb ${k}"></i>`:'';let o='',b='',x='';
 if(s.t=='cover'){o=orb('oc')+(F?pl('p1',lens)+pl('p2',ar):'');b=`<h1 class="dp hg">${e(s.sub)}</h1><div class="dp tt">${e(s.title)}</div>`}
 else if(s.t=='verse'){const cv=c.sp[1],z=cv.length<=6?124:cv.length<=8?96:cv.length<=11?72:54;o=orb('ov')+(F?pl('p3',lens):'');x=`<div class="vl dp"><div class="bk">${e(c.sp[0])}</div><div class="cv" style="font-size:${z}px">${e(cv)}</div></div><div class="vd"></div><div class="vc"><div class="vt">${c.vtx}</div></div>`}
@@ -88,16 +88,16 @@ function altura(sl,v,f){const e=raizes(sl).find(x=>x.contains(v));if(!e||sl.matc
   // não passa por cima dos logos que estão acima ou abaixo do texto
   sl.querySelectorAll('.lgs svg[data-m]').forEach(x=>{const q=caixaLogo(x.dataset.l,x.dataset.m.split(',').map(Number));if(q[0]>r[2]||q[2]<r[0])return;if(q[3]<400)b1=Math.max(b1,q[3]+16);else if(q[1]>680)b3=Math.min(b3,q[1]-16)});
   if(e.matches('.s-su .vc'))return b3-r[1];const R=st=='au'&&e.querySelector('.rf'),topo=st=='au'&&sl.querySelector('.cn')?Math.max(b1,naTela(sl)(sl.querySelector('.cn').getBoundingClientRect())[3]+14):b1;
-  sl._faixa=[topo,b3];return b3-topo-(R?Math.min(120,f*.74*(lerZ(sl).ref||1))*1.2+f*.95:r[3]-r[1]-v.offsetHeight/1)}
+  sl._faixa=[topo,b3];return b3-topo-(R?Math.min(120,refAu(f)*(lerZ(sl).ref||1))*1.2+f*(.62*vaoAu(f)+.06):r[3]-r[1]-v.offsetHeight/1)}
 // texto grande sobe ou desce para usar todo o espaço livre, em vez de ficar preso ao meio
 function centra(raiz){const v=raiz.querySelector('.vt'),e=v&&raizes(raiz).find(x=>x.contains(v));if(!e||raiz.matches('.s-fg'))return;if(e._topo!=null){e.style.top=e._topo;e._topo=null}const q=raiz._faixa;if(!q)return;const r=naTela(raiz)(e.getBoundingClientRect()),d=r[1]<q[0]?q[0]-r[1]:r[3]>q[1]?Math.max(q[0]-r[1],q[1]-r[3]):0;if(Math.abs(d)<1)return;e._topo=e.style.top;e.style.top=parseFloat(getComputedStyle(e).top)+d+'px'}
 // maior letra que cabe, até o tamanho pedido; primeiro abre espaço, só depois diminui
-function fit(v,alvo){const ph=v.classList.contains('ph'),raiz=v.closest('.sl'),sl=!ph&&!alvo&&v.closest('[style*="--vs"]');v.style.fontSize=v.style.maxHeight='';raiz.style.removeProperty('--gr');raiz._faixa=null;centra(raiz);let f=alvo||parseFloat(getComputedStyle(v).fontSize);if(ph){v.dataset.b0=f;f*=lerZ(raiz).text||1}
+function fit(v,alvo){const ph=v.classList.contains('ph'),raiz=v.closest('.sl'),sl=!ph&&!alvo&&v.closest('[style*="--vs"]');v.style.fontSize=v.style.maxHeight='';const g0=raiz.dataset.gr,cresce=g0==null||raiz._mexe,gi=raiz._mexe?raiz._gmin||0:+g0||0;gi?raiz.style.setProperty('--gr',gi):raiz.style.removeProperty('--gr');raiz._faixa=null;centra(raiz);let f=alvo||parseFloat(getComputedStyle(v).fontSize);if(ph){v.dataset.b0=f;f*=lerZ(raiz).text||1}
   const poe=()=>sl?sl.style.setProperty('--vs',f+'px'):v.style.fontSize=f+'px',ov=()=>v.scrollHeight>v.clientHeight+folga(v,f)||v.style.maxHeight&&v.scrollHeight>parseFloat(v.style.maxHeight)+Math.min(f*.3,40)+folga(v,f)-f*.3||v.scrollWidth>v.clientWidth+2;poe();raiz._max=false;if(!ov())return f;
   // com logo, o texto que ninguém aumentou não invade o espaço dele
   const pode=raiz._mexe||raiz.dataset.u||lerZ(raiz).text||!P||!logosDe(P.theme).q;
   const css=parseFloat(getComputedStyle(v).maxHeight)||0,abre=()=>{if(!pode)return;const h=altura(raiz,v,f);v.style.maxHeight=h>css?h+'px':''};abre();
   // o cartão do Aurora cresce junto com o texto
-  if(pode&&raiz.matches('.s-au'))for(let g=.1;ov()&&g<1.01;g+=.1){raiz.style.setProperty('--gr',g.toFixed(1));abre()}
+  if(pode&&cresce&&raiz.matches('.s-au'))for(let g=gi+.1;ov()&&g<1.01;g+=.1){raiz.style.setProperty('--gr',g.toFixed(1));abre()}
   if(ov()){raiz._max=true;f=Math.ceil(f);while(ov()&&f>20){f--;poe();if(raiz.matches('.s-au'))abre()}}return f}
 const esc=x=>String(x||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
