@@ -6,3 +6,4 @@ html,body{margin:0;background:var(--pb)}html{scroll-snap-type:y mandatory}.pg{mi
 .js #ui{position:fixed;right:16px;bottom:14px;display:flex;gap:10px;align-items:center;color:#888;font:14px sans-serif;opacity:0;transition:opacity .3s;z-index:9}.js.sh #ui{opacity:.85}
 #ui button{background:none;border:1px solid #8886;color:#888;border-radius:8px;padding:4px 9px;cursor:pointer}.js #bar{display:block;position:fixed;left:0;bottom:0;height:3px;transition:width .3s;z-index:9}.js.hd{cursor:none}
 @media(prefers-reduced-motion:reduce){.pg,#bar{transition:none}}
+.js .pg .an i{visibility:hidden;transition:visibility 0s .4s}.js .pg.on .an i{visibility:visible;transition:none}

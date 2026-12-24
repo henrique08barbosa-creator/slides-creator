@@ -39,7 +39,10 @@ if(s.t=='cover')b=`<h1 class="ah">${e(s.sub)}</h1><div class="tt">${e(s.title)}<
 else if(s.t=='verse')b=refTxt(s,c,c.vtx);
 else if(s.t=='phrase')b=`<div class="vt ph">${hi(s.text)}</div>`;
 else b=`<h2>${e(s.main)}</h2>${s.sub?`<div class="tt">${e(s.sub)}</div>`:''}`;
-return`<i class="ab a1"></i><i class="ab a2"></i><i class="ab a3"></i><div class="gl"></div><div class="cn">${c.num} / ${c.tot}</div><div class="bd">${b}</div>`}
+// abertura: fundo em degradê, cartão só se for ligado (th.ca). Cores animadas (th.an): 'c' só na abertura, 't' em todos
+const cv=s.t=='cover',an=th=>th.an=='t'||th.an=='c'&&cv,A=an(c.th),L=parseInt(c.th.bg.slice(1),16),claro=(L>>16&255)*.3+(L>>8&255)*.59+(L&255)*.11>120;
+const fundo=cv||A?`<div class="fu${A?' an':''}${claro?' cl':''}">${'<i></i>'.repeat(A?8:1)}</div><i class="gr"></i>`:'<i class="ab a1"></i><i class="ab a2"></i><i class="ab a3"></i>';
+return fundo+(cv?c.th.ca?'<div class="gl"></div>':'':`<div class="gl"></div><div class="cn">${c.num} / ${c.tot}</div>`)+`<div class="bd">${b}</div>`}
 function st_su(s,c){const{e,hi}=c,hr=`<div class="gd g1"></div><div class="gd g2"></div><div class="gd g3"></div><div class="hr"><span>${e(c.t)}</span><span>${c.num} / ${c.tot}</span><i></i></div>`;
 if(s.t=='cover')return hr+`<i class="sq"></i>${s.title?`<div class="st"><i></i>${e(s.title)}</div>`:''}<h1 class="sg">${e(s.sub)}</h1>`;
 if(s.t=='verse'){const z=Math.min(200,Math.floor(760/(Math.max(c.sp[1].length,1)*.62)));return hr+`<div class="sv"><div class="bb">${e(c.sp[0])}</div><div class="cv" style="font-size:${z}px">${e(c.sp[1])}</div></div><div class="vc"><div class="vt">${c.vtx}</div></div>`}
